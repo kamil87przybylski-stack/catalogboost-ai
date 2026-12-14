@@ -4,11 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji) dla B2B</title>
-  <meta name="description" content="Masowa ekstrakcja twardych parametrów technicznych i ostrzeżeń GPSR z kart katalogowych PDF oraz zdjęć tabliczek do CSV (UTF-8 BOM) i 3-arkuszowego XLSX. Bezpłatna próbka 10 SKU w 24 h." />
+  <meta name="description" content="Masowa ekstrakcja twardych parametrów technicznych i ostrzeżeń GPSR z kart katalogowych PDF oraz zdjęć tabliczek do Excela (XLSX) i pliku sklepu (CSV). Bezpłatna próbka 10 produktów w 24 h." />
+  <link rel="canonical" href="https://kamil87przybylski-stack.github.io/catalogboost-ai/" />
   <meta property="og:title" content="CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)" />
-  <meta property="og:description" content="Ustandaryzowane pliki CSV i XLSX z kolumną dowodową (Evidence Trail) i flagą BRAK DANYCH zamiast zgadywania parametrów. Dla Shoper, IdoSell, WooCommerce, PrestaShop i BaseLinker." />
+  <meta property="og:description" content="Ustandaryzowane pliki CSV i Excel (XLSX) ze wskazaniem pliku i strony dla każdej wartości oraz flagą BRAK DANYCH zamiast zgadywania. Dla Shoper, IdoSell, WooCommerce, PrestaShop i BaseLinker." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/portfolio_useme_pdf_to_catalog.png" />
+  <meta property="og:url" content="https://kamil87przybylski-stack.github.io/catalogboost-ai/" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:image" content="https://kamil87przybylski-stack.github.io/catalogboost-ai/assets/portfolio_useme_pdf_to_catalog.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +20,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#top" class="skip-link">Przejdź do treści</a>
   <header class="navbar" id="topNav">
     <div class="container nav-inner">
       <a href="#top" class="brand">
@@ -40,7 +45,7 @@
 
       <div class="nav-actions">
         <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download class="btn btn-outline-light btn-sm">Pobierz PDF</a>
-        <a href="#zamowienie" class="btn btn-primary btn-sm">Próbka 10 SKU (0 zł)</a>
+        <a href="#zamowienie" class="btn btn-primary btn-sm">Próbka 10 produktów (0 zł)</a>
       </div>
     </div>
   </header>
@@ -55,19 +60,19 @@
             <span>Shoper • IdoSell • PrestaShop • WooCommerce • BaseLinker</span>
           </div>
           <h1>
-            Karty PDF i zdjęcia tabliczek zmienione w <span class="accent">czysty CSV i XLSX</span> — Zero Halucynacji
+            Karty PDF i zdjęcia tabliczek zmienione w <span class="accent">czysty CSV i Excel (XLSX)</span> — bez zgadywania
           </h1>
           <p class="hero-lead">
-            Wyciągamy twarde parametry techniczne, normy i ostrzeżenia GPSR bezpośrednio z dokumentów producentów. Każda wartość ma ślad dowodowy (plik i stronę), a brak parametru daje jawną flagę <code>BRAK DANYCH</code> zamiast zgadywania.
+            Wysyłasz nam karty PDF lub zdjęcia etykiet od producenta — dostajesz gotową tabelę do Excela (XLSX) i do importu w sklepie (CSV). Każda wartość ma wskazanie pliku i strony źródłowej, a brak parametru daje jawną flagę <code>BRAK DANYCH</code> zamiast zmyślonych liczb.
           </p>
           <div class="hero-cta">
-            <a href="#zamowienie" class="btn btn-primary">Zamów bezpłatną próbkę 10 SKU (0 zł)</a>
+            <a href="#zamowienie" class="btn btn-primary">Zamów bezpłatną próbkę 10 produktów (0 zł)</a>
             <a href="#demo" class="btn btn-outline-light">Zobacz demo na prawdziwym PDF</a>
           </div>
           <div class="hero-metrics">
             <div class="metric-card">
               <div class="metric-value">0 zł / 24 h</div>
-              <div class="metric-label">Próbka na 10 SKU z Twoich kart PDF</div>
+              <div class="metric-label">Próbka na 10 produktach (SKU) z Twoich kart PDF</div>
             </div>
             <div class="metric-card">
               <div class="metric-value">100% dowodów</div>
@@ -164,7 +169,7 @@
               <li>Masowa ekstrakcja twardych parametrów bezpośrednio z PDF-ów, arkuszy Excel/XML i zdjęć etykiet.</li>
               <li>Każda wartość ma <strong>kolumnę dowodową (Evidence Trail)</strong> wskazującą plik, stronę i tabelę.</li>
               <li>Brak danej w dokumencie producenta daje jawną flagę <code>BRAK DANYCH</code> zamiast domysłów.</li>
-              <li>Gotowy eksport <strong>CSV (UTF-8 BOM, średnik)</strong> + <strong>3-arkuszowy XLSX</strong> bez grzebania w panelu sklepu.</li>
+              <li>Gotowy eksport do Excela (<strong>3-arkuszowy XLSX</strong>) oraz prosty plik <strong>CSV</strong> do bezpiecznego importu bez ingerencji w panel sklepu.</li>
             </ul>
           </article>
         </div>
@@ -173,22 +178,22 @@
           <article class="pillar">
             <div class="pillar-num">01 / EKSTRAKCJA</div>
             <h4>Twarde parametry techniczne</h4>
-            <p>Wymiary, moce, napięcia, gwinty, normy bezpieczeństwa, kody OEM i kompatybilność modeli.</p>
+            <p>Wymiary, moce, napięcia, gwinty, normy bezpieczeństwa, kody zamienników OEM i kompatybilność modeli.</p>
           </article>
           <article class="pillar">
             <div class="pillar-num">02 / DOWODY</div>
-            <h4>Kolumna Evidence Trail</h4>
-            <p>Przy każdej wartości dokładne wskazanie źródła: np. <code>katalog.pdf, str. 8</code> lub <code>foto_1.jpg</code>.</p>
+            <h4>Dowód źródłowy (plik i strona)</h4>
+            <p>Przy każdej wartości wskazanie źródła (Evidence Trail): np. <code>katalog.pdf, str. 8</code> lub <code>foto_1.jpg</code>.</p>
           </article>
           <article class="pillar">
             <div class="pillar-num">03 / KONTROLA</div>
             <h4>Twarda flaga BRAK DANYCH</h4>
-            <p>Brakujące pola trafiają do osobnego arkusza <code>Do_Weryfikacji_BRAK_DANYCH</code> zamiast halucynacji.</p>
+            <p>Brakujące pola trafiają do osobnego arkusza <code>Do_Weryfikacji_BRAK_DANYCH</code> zamiast zgadywania.</p>
           </article>
           <article class="pillar">
             <div class="pillar-num">04 / FILTRY</div>
-            <h4>Normalizacja słowników</h4>
-            <p>Ujednolicenie jednostek pod filtry fasetowe Shoper / IdoSell / Woo / PrestaShop oraz taksonomię Allegro.</p>
+            <h4>Ujednolicenie pod filtry</h4>
+            <p>Spójne jednostki pod filtry w sklepie (np. Moc, Napięcie, Kolor) oraz parametry Allegro.</p>
           </article>
           <article class="pillar">
             <div class="pillar-num">05 / GPSR</div>
@@ -220,7 +225,7 @@
                 Sekcja: <strong>HELIXEON Series - Color Series</strong> | SKU: <code>HMHP-E1HR</code>
               </div>
               <div class="pdf-lines" id="pdfLines">
-                <div class="pdf-line" data-ref="power"><span>Power (Moc):</span><strong>1 W</strong></div>
+                <div class="pdf-line is-active" data-ref="power"><span>Power (Moc):</span><strong>1 W</strong></div>
                 <div class="pdf-line" data-ref="color"><span>Color (Barwa):</span><strong>Red</strong></div>
                 <div class="pdf-line" data-ref="wavelength"><span>Dominant Wavelength:</span><strong>610-630 nm</strong></div>
                 <div class="pdf-line" data-ref="luminous"><span>Luminous Flux (Strumień):</span><strong>55 lm</strong></div>
@@ -240,9 +245,9 @@
             </div>
 
             <div class="sheet-tabs" role="tablist" aria-label="Arkusze pliku XLSX">
-              <button type="button" class="sheet-tab" role="tab" aria-selected="true" data-sheet="dowody">Dowody_Zrodlowe</button>
-              <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-sheet="dane">Dane_Produktow</button>
-              <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-sheet="braki">Do_Weryfikacji_BRAK_DANYCH</button>
+              <button type="button" class="sheet-tab" role="tab" aria-selected="true" aria-controls="sheet-dowody" data-sheet="dowody">Dowody_Zrodlowe</button>
+              <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="sheet-dane" data-sheet="dane">Dane_Produktow</button>
+              <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="sheet-braki" data-sheet="braki">Do_Weryfikacji_BRAK_DANYCH</button>
             </div>
 
             <div class="sheet-panel is-active" id="sheet-dowody" role="tabpanel">
@@ -258,14 +263,14 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr class="demo-row" data-ref="power"><td><code>HMHP-E1HR</code></td><td>Moc</td><td><strong>1</strong></td><td><code>W</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row is-active" data-ref="power"><td><code>HMHP-E1HR</code></td><td>Moc</td><td><strong>1</strong></td><td><code>W</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
                     <tr class="demo-row" data-ref="color"><td><code>HMHP-E1HR</code></td><td>Kolor</td><td><strong>Red</strong></td><td>—</td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
                     <tr class="demo-row" data-ref="wavelength"><td><code>HMHP-E1HR</code></td><td>Długość fali</td><td><strong>610-630</strong></td><td><code>nm</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
                     <tr class="demo-row" data-ref="luminous"><td><code>HMHP-E1HR</code></td><td>Strumień świetlny</td><td><strong>55</strong></td><td><code>lm</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
                     <tr class="demo-row" data-ref="current"><td><code>HMHP-E1HR</code></td><td>Prąd przewodzenia</td><td><strong>350</strong></td><td><code>mA</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
                     <tr class="demo-row" data-ref="voltage"><td><code>HMHP-E1HR</code></td><td>Napięcie przewodzenia</td><td><strong>2.0-3.0</strong></td><td><code>V</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
                     <tr class="demo-row" data-ref="series"><td><code>HMHP-E1HR</code></td><td>Seria</td><td><strong>HELIXEON Series - Color Series</strong></td><td>—</td><td><code>helio-katalog-2011.pdf, str. 8</code></td></tr>
-                    <tr class="demo-row" data-ref="gpsr"><td><code>HMHP-E1HR</code></td><td>Ostrzeżenia GPSR</td><td><span class="badge-warn">BRAK DANYCH</span></td><td>—</td><td><span class="badge-ok">ZWERYFIKOWANE</span> (brak w 7/7 polach zgadywania)</td></tr>
+                    <tr class="demo-row" data-ref="gpsr"><td><code>HMHP-E1HR</code></td><td>Ostrzeżenia GPSR</td><td><span class="badge-warn">BRAK DANYCH</span></td><td>—</td><td><span class="badge-ok">ZWERYFIKOWANE</span> (0 zgadywania — 7/7 parametrów potwierdzonych w PDF)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -286,7 +291,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr class="demo-row" data-ref="power">
+                    <tr class="demo-row is-active" data-ref="power">
                       <td><code>HMHP-E1HR</code></td>
                       <td>Dioda LED Helixeon emiter Czerwona 1W</td>
                       <td><code>1 W</code></td>
@@ -464,8 +469,8 @@
                 <span><strong>Mapowanie danych GPSR z PDF / etykiet producenta (+290 zł netto)</strong><br />Przeniesienie ostrzeżeń i danych producenta do pól importowych Shoper / IdoSell / Allegro.</span>
               </label>
 
-              <div class="calc-check" style="display:block;">
-                <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;">
+              <div class="calc-check calc-check-col">
+                <label class="calc-check-row">
                   <input type="checkbox" id="calcLoc" />
                   <span><strong>Lokalizacja karty produktu na własny sklep WWW (+0,60 zł / SKU / język)</strong><br />Eksport spójnych kart produktowych (np. CZ, SK, DE, EN) przy zachowaniu walidacji liczb.</span>
                 </label>
@@ -485,13 +490,13 @@
 
           <div class="calc-summary">
             <div class="calc-total-label">Szacowana wartość pakietu</div>
-            <div class="calc-total" id="calcTotal">1 590 zł netto</div>
+            <div class="calc-total" id="calcTotal">1&nbsp;590 zł netto</div>
             <div class="calc-meta">
               <span id="calcPerSku">Stawka: ~1,59 zł / SKU</span>
               <span id="calcEta">Realizacja: 3–5 dni</span>
             </div>
-            <p class="calc-breakdown" id="calcBreakdown">Pakiet bazowy Standard (1 000 SKU): 1 590 zł netto.</p>
-            <button type="button" class="btn btn-primary" id="applyCalcBtn" style="width:100%;">Przenieś konfigurację do zgłoszenia →</button>
+            <p class="calc-breakdown" id="calcBreakdown">Pakiet bazowy Standard (1&nbsp;000 SKU): 1&nbsp;590 zł netto.</p>
+            <button type="button" class="btn btn-primary btn-full" id="applyCalcBtn">Przenieś konfigurację do zgłoszenia →</button>
           </div>
         </div>
       </div>
@@ -550,7 +555,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Start w 24 godziny</span>
-          <h2>Zamów bezpłatną próbkę 10 SKU (0 zł)</h2>
+          <h2>Zamów bezpłatną próbkę 10 produktów (0 zł)</h2>
           <p>Wypełnij zgłoszenie — strona przygotuje gotową wiadomość do wysłania na <code>kamil87przybylski@gmail.com</code> (lub skopiuje ją jednym kliknięciem do schowka).</p>
         </div>
 
@@ -563,7 +568,7 @@
               </div>
               <div class="field">
                 <label for="storeUrl">Adres WWW sklepu *</label>
-                <input id="storeUrl" type="url" required placeholder="https://twojsklep.pl" />
+                <input id="storeUrl" type="text" inputmode="url" required placeholder="np. twojsklep.pl" />
               </div>
             </div>
 
@@ -616,7 +621,7 @@
               <li><strong>Format dostawy:</strong> CSV (UTF-8 BOM, separator <code>;</code>) oraz 3-arkuszowy XLSX.</li>
               <li><strong>Uwaga:</strong> formularz działa lokalnie w przeglądarce i nie przesyła danych bez wysłania przez Ciebie wiadomości e-mail.</li>
             </ul>
-            <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download class="btn btn-dark" style="width:100%;">Pobierz kartę ofertową PDF</a>
+            <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download class="btn btn-dark btn-full">Pobierz kartę ofertową PDF</a>
           </aside>
         </div>
       </div>

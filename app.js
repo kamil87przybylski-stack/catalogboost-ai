@@ -33,10 +33,24 @@
   };
 
   function formatPln(amount) {
-    return new Intl.NumberFormat("pl-PL", {
-      minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
+    const fixed =
+      amount % 1 === 0 ? String(Math.round(amount)) : amount.toFixed(2).replace(".", ",");
+    const [intPart, decPart] = fixed.split(",");
+    const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+    return decPart ? `${grouped},${decPart}` : grouped;
+  }
+
+  function normalizeStoreUrl(raw) {
+    const cleaned = raw.trim();
+    if (!cleaned) return { ok: false, value: "" };
+    const withScheme = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+    try {
+      const parsed = new URL(withScheme);
+      if (!parsed.hostname.includes(".")) return { ok: false, value: cleaned };
+      return { ok: true, value: parsed.href };
+    } catch {
+      return { ok: false, value: cleaned };
+    }
   }
 
   // Mobile menu
@@ -178,7 +192,9 @@
     if (s.withLoc) extras.push(`+ lokalizacja WWW (${s.langs} jęz.)`);
     const summary =
       s.total === 0
-        ? s.pkg.label
+        ? extras.length
+          ? `${s.pkg.label} [zainteresowanie: ${extras.join(", ")}]`
+          : s.pkg.label
         : `${s.pkg.name} (${formatPln(s.pkg.sku)} SKU)${extras.length ? " " + extras.join(" ") : ""} — ok. ${formatPln(s.total)} zł netto`;
 
     if (selectedPackageInput) {
@@ -209,7 +225,8 @@
 
   function buildOrderPayload() {
     const company = document.getElementById("company").value.trim();
-    const storeUrl = document.getElementById("storeUrl").value.trim();
+    const urlCheck = normalizeStoreUrl(document.getElementById("storeUrl").value);
+    const storeUrl = urlCheck.value;
     const platform = document.getElementById("platform").value;
     const pkg = document.getElementById("selectedPackage").value.trim();
     const pdfLink = document.getElementById("pdfLink").value.trim() || "(dołączę plik PDF w e-mailu)";
@@ -227,7 +244,7 @@
       `Karta PDF / zakres 10 SKU: ${pdfLink}`,
     ].join("\n");
 
-    return { subject, body };
+    return { subject, body, urlValid: urlCheck.ok };
   }
 
   if (sampleForm) {
@@ -237,7 +254,12 @@
         setStatus("Zaznacz wymaganą zgodę (art. 398 PKE) przed przygotowaniem wiadomości.", true);
         return;
       }
-      const { subject, body } = buildOrderPayload();
+      const { subject, body, urlValid } = buildOrderPayload();
+      if (!urlValid) {
+        setStatus("Podaj poprawny adres sklepu (np. twojsklep.pl).", true);
+        document.getElementById("storeUrl").focus();
+        return;
+      }
       const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
       setStatus(`Otwarto szkic e-maila do ${RECIPIENT}. Jeśli program pocztowy się nie uruchomił, kliknij „Kopiuj treść zgłoszenia”.`);
@@ -247,7 +269,12 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       if (sampleForm && !sampleForm.reportValidity()) return;
-      const { subject, body } = buildOrderPayload();
+      const { subject, body, urlValid } = buildOrderPayload();
+      if (!urlValid) {
+        setStatus("Podaj poprawny adres sklepu (np. twojsklep.pl).", true);
+        document.getElementById("storeUrl").focus();
+        return;
+      }
       const text = `Odbiorca: ${RECIPIENT}\nTemat: ${subject}\n\n${body}`;
       try {
         await navigator.clipboard.writeText(text);

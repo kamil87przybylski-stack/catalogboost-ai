@@ -80,6 +80,23 @@ textarea {
   outline-offset: 2px;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--sky-500);
+  color: #061322;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
 .container {
   width: min(1160px, 100% - 2.5rem);
   margin-inline: auto;
@@ -246,6 +263,10 @@ textarea {
   border-radius: 8px;
 }
 
+.btn-full {
+  width: 100%;
+}
+
 .btn-primary {
   background: var(--sky-500);
   color: #061322;
@@ -389,7 +410,7 @@ textarea {
 
 .metric-label {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #cbd5e1;
   line-height: 1.35;
 }
 
@@ -434,6 +455,7 @@ textarea {
 .preview-row {
   display: grid;
   grid-template-columns: 1fr auto;
+  align-items: start;
   gap: 0.45rem 0.8rem;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(148, 163, 184, 0.14);
@@ -442,13 +464,20 @@ textarea {
   font-size: 0.86rem;
 }
 
+.preview-row .badge-ok,
+.preview-row .badge-warn,
+.preview-row .badge-info {
+  align-self: start;
+  justify-self: end;
+}
+
 .preview-row-warn {
   border-color: rgba(245, 158, 11, 0.38);
   background: rgba(245, 158, 11, 0.08);
 }
 
 .preview-key {
-  color: #94a3b8;
+  color: #cbd5e1;
   font-size: 0.78rem;
 }
 
@@ -961,6 +990,17 @@ textarea {
   accent-color: var(--sky-400);
 }
 
+.calc-check-col {
+  display: block;
+}
+
+.calc-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
 .calc-langs {
   margin-top: 0.65rem;
 }
@@ -1271,7 +1311,7 @@ textarea {
   padding-top: 1rem;
   border-top: 1px solid rgba(148, 163, 184, 0.16);
   font-size: 0.8rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 /* Lightbox */
@@ -1350,9 +1390,19 @@ textarea {
     padding: 0.75rem 0;
   }
 
+  .navbar.is-menu-open .nav-links {
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    gap: 0.85rem;
+  }
+
   .navbar.is-menu-open .nav-inner {
     flex-wrap: wrap;
     padding: 0.65rem 0;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
   }
 
   .hero-metrics,
