@@ -18,6 +18,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)",
+    "description": "Masowa ekstrakcja twardych parametrów technicznych i ostrzeżeń GPSR z kart katalogowych PDF oraz zdjęć tabliczek do CSV (UTF-8 BOM) i 3-arkuszowego XLSX ze śladem dowodowym.",
+    "url": "https://kamil87przybylski-stack.github.io/catalogboost-ai/",
+    "email": "kamil87przybylski@gmail.com",
+    "areaServed": "PL",
+    "serviceType": "Ekstrakcja danych technicznych B2B z PDF i zdjęć do e-commerce",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Pakiety CatalogBoost AI",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Próbka Testowa (10 SKU)",
+          "price": "0",
+          "priceCurrency": "PLN"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pilotaż (150 SKU)",
+          "price": "490",
+          "priceCurrency": "PLN"
+        },
+        {
+          "@type": "Offer",
+          "name": "Standard (1 000 SKU)",
+          "price": "1590",
+          "priceCurrency": "PLN"
+        },
+        {
+          "@type": "Offer",
+          "name": "Rozszerzony (2 500 SKU)",
+          "price": "2990",
+          "priceCurrency": "PLN"
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <a href="#top" class="skip-link">Przejdź do treści</a>
@@ -236,14 +278,14 @@
                 Sekcja: <strong>HELIXEON Series - Color Series</strong> | SKU: <code>HMHP-E1HR</code>
               </div>
               <div class="pdf-lines" id="pdfLines">
-                <div class="pdf-line is-active" data-ref="power"><span>Power (Moc):</span><strong>1 W</strong></div>
-                <div class="pdf-line" data-ref="color"><span>Color (Barwa):</span><strong>Red</strong></div>
-                <div class="pdf-line" data-ref="wavelength"><span>Dominant Wavelength:</span><strong>610-630 nm</strong></div>
-                <div class="pdf-line" data-ref="luminous"><span>Luminous Flux (Strumień):</span><strong>55 lm</strong></div>
-                <div class="pdf-line" data-ref="current"><span>Forward Current (Prąd):</span><strong>350 mA</strong></div>
-                <div class="pdf-line" data-ref="voltage"><span>Forward Voltage (Napięcie):</span><strong>2.0-3.0 V</strong></div>
-                <div class="pdf-line" data-ref="series"><span>Seria katalogowa:</span><strong>HELIXEON Series - Color Series</strong></div>
-                <div class="pdf-line" data-ref="gpsr"><span>Ostrzeżenia GPSR w tabeli:</span><strong>brak wpisu w źródle</strong></div>
+                <div class="pdf-line is-active" data-ref="power" tabindex="0"><span>Power (Moc):</span><strong>1 W</strong></div>
+                <div class="pdf-line" data-ref="color" tabindex="0"><span>Color (Barwa):</span><strong>Red</strong></div>
+                <div class="pdf-line" data-ref="wavelength" tabindex="0"><span>Dominant Wavelength:</span><strong>610-630 nm</strong></div>
+                <div class="pdf-line" data-ref="luminous" tabindex="0"><span>Luminous Flux (Strumień):</span><strong>55 lm</strong></div>
+                <div class="pdf-line" data-ref="current" tabindex="0"><span>Forward Current (Prąd):</span><strong>350 mA</strong></div>
+                <div class="pdf-line" data-ref="voltage" tabindex="0"><span>Forward Voltage (Napięcie):</span><strong>2.0-3.0 V</strong></div>
+                <div class="pdf-line" data-ref="series" tabindex="0"><span>Seria katalogowa:</span><strong>HELIXEON Series - Color Series</strong></div>
+                <div class="pdf-line" data-ref="gpsr" tabindex="0"><span>Ostrzeżenia GPSR w tabeli:</span><strong>brak wpisu w źródle</strong></div>
               </div>
               <p class="pdf-hint">W pliku wynikowym każde z 7 znalezionych pól otrzymuje dokładny odsyłacz do strony 8, a puste pole GPSR otrzymuje flagę <code>BRAK DANYCH</code>.</p>
             </div>
@@ -256,12 +298,12 @@
             </div>
 
             <div class="sheet-tabs" role="tablist" aria-label="Arkusze pliku XLSX">
-              <button type="button" class="sheet-tab" role="tab" aria-selected="true" aria-controls="sheet-dowody" data-sheet="dowody">Dowody_Zrodlowe</button>
-              <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="sheet-dane" data-sheet="dane">Dane_Produktow</button>
-              <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="sheet-braki" data-sheet="braki">Do_Weryfikacji_BRAK_DANYCH</button>
+              <button type="button" class="sheet-tab" id="tab-dowody" role="tab" aria-selected="true" aria-controls="sheet-dowody" data-sheet="dowody">Dowody_Zrodlowe</button>
+              <button type="button" class="sheet-tab" id="tab-dane" role="tab" aria-selected="false" aria-controls="sheet-dane" data-sheet="dane">Dane_Produktow</button>
+              <button type="button" class="sheet-tab" id="tab-braki" role="tab" aria-selected="false" aria-controls="sheet-braki" data-sheet="braki">Do_Weryfikacji_BRAK_DANYCH</button>
             </div>
 
-            <div class="sheet-panel is-active" id="sheet-dowody" role="tabpanel">
+            <div class="sheet-panel is-active" id="sheet-dowody" role="tabpanel" aria-labelledby="tab-dowody">
               <div class="table-scroll">
                 <table class="data-table">
                   <thead>
@@ -287,7 +329,7 @@
               </div>
             </div>
 
-            <div class="sheet-panel" id="sheet-dane" role="tabpanel">
+            <div class="sheet-panel" id="sheet-dane" role="tabpanel" aria-labelledby="tab-dane">
               <div class="table-scroll">
                 <table class="data-table">
                   <thead>
@@ -316,7 +358,7 @@
               </div>
             </div>
 
-            <div class="sheet-panel" id="sheet-braki" role="tabpanel">
+            <div class="sheet-panel" id="sheet-braki" role="tabpanel" aria-labelledby="tab-braki">
               <div class="table-scroll">
                 <table class="data-table">
                   <thead>

@@ -70,7 +70,7 @@
   }
 
   // XLSX Sheet tabs
-  const tabs = document.querySelectorAll(".sheet-tab");
+  const tabs = [...document.querySelectorAll(".sheet-tab")];
   const panels = document.querySelectorAll(".sheet-panel");
 
   function switchSheet(target) {
@@ -78,8 +78,16 @@
     panels.forEach((p) => p.classList.toggle("is-active", p.id === `sheet-${target}`));
   }
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => switchSheet(tab.getAttribute("data-sheet")));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+      const nextTab = tabs[nextIdx];
+      switchSheet(nextTab.getAttribute("data-sheet"));
+      nextTab.focus();
+    });
   });
 
   // Cross-highlight between PDF lines and table rows + Lightweight Extraction Animation
@@ -106,7 +114,13 @@
   let demoIndex = 0;
   let demoPlaying = false;
 
-  function highlightRef(ref, scanned = false) {
+  function highlightRef(ref, scanned = false, ensureVisible = false) {
+    if (ensureVisible && ref !== "gpsr") {
+      const brakiPanel = document.getElementById("sheet-braki");
+      if (brakiPanel && brakiPanel.classList.contains("is-active")) {
+        switchSheet("dowody");
+      }
+    }
     pdfLines.forEach((el) => el.classList.toggle("is-active", el.dataset.ref === ref));
     demoRows.forEach((el) => {
       const match = el.dataset.ref === ref;
@@ -175,7 +189,24 @@
     });
   }
 
-  [...pdfLines, ...demoRows].forEach((el) => {
+  pdfLines.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      if (!demoPlaying) highlightRef(el.dataset.ref);
+    });
+    el.addEventListener("click", () => {
+      if (demoPlaying) stopDemoAnimation();
+      highlightRef(el.dataset.ref, false, true);
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (demoPlaying) stopDemoAnimation();
+        highlightRef(el.dataset.ref, false, true);
+      }
+    });
+  });
+
+  demoRows.forEach((el) => {
     el.addEventListener("mouseenter", () => {
       if (!demoPlaying) highlightRef(el.dataset.ref);
     });
@@ -193,7 +224,12 @@
   function setLightbox(open) {
     if (!lightbox) return;
     lightbox.classList.toggle("is-open", open);
-    if (!open && openLightboxBtn) openLightboxBtn.focus();
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open && closeLightboxBtn) {
+      closeLightboxBtn.focus();
+    } else if (!open && openLightboxBtn) {
+      openLightboxBtn.focus();
+    }
   }
 
   if (openLightboxBtn) openLightboxBtn.addEventListener("click", () => setLightbox(true));
@@ -421,6 +457,12 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       if (sampleForm && !sampleForm.reportValidity()) return;
+      const pkeConsent = document.getElementById("pkeConsent");
+      if (pkeConsent && !pkeConsent.checked) {
+        setStatus("Zaznacz wymaganą zgodę (art. 398 PKE) przed skopiowaniem zgłoszenia.", true);
+        pkeConsent.focus();
+        return;
+      }
       const { subject, body, urlValid } = buildOrderPayload();
       if (!urlValid) {
         setStatus("Podaj poprawny adres sklepu (np. twojsklep.pl).", true);

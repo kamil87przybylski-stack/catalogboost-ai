@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kamil87przybylski-stack.github.io/catalogboost-ai/sitemap.xml
