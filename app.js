@@ -72,26 +72,117 @@
   // XLSX Sheet tabs
   const tabs = document.querySelectorAll(".sheet-tab");
   const panels = document.querySelectorAll(".sheet-panel");
+
+  function switchSheet(target) {
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.getAttribute("data-sheet") === target)));
+    panels.forEach((p) => p.classList.toggle("is-active", p.id === `sheet-${target}`));
+  }
+
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-sheet");
-      tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-      panels.forEach((p) => p.classList.toggle("is-active", p.id === `sheet-${target}`));
-    });
+    tab.addEventListener("click", () => switchSheet(tab.getAttribute("data-sheet")));
   });
 
-  // Cross-highlight between PDF lines and table rows
+  // Cross-highlight between PDF lines and table rows + Lightweight Extraction Animation
   const pdfLines = document.querySelectorAll(".pdf-line[data-ref]");
   const demoRows = document.querySelectorAll(".demo-row[data-ref]");
+  const playDemoBtn = document.getElementById("playDemoBtn");
+  const demoStage = document.getElementById("demoStage");
+  const demoProgressBar = document.getElementById("demoProgressBar");
+  const pdfContent = document.getElementById("pdfContent");
+  const scanBeam = document.getElementById("scanBeam");
 
-  function highlightRef(ref) {
+  const DEMO_STEPS = [
+    { ref: "power", stage: "Etap 1/4: Odczyt tabeli PDF → Moc: 1 W (str. 8)" },
+    { ref: "color", stage: "Etap 1/4: Odczyt tabeli PDF → Barwa: Red (str. 8)" },
+    { ref: "wavelength", stage: "Etap 2/4: Normalizacja jednostek → 610-630 nm" },
+    { ref: "luminous", stage: "Etap 2/4: Normalizacja jednostek → 55 lm" },
+    { ref: "current", stage: "Etap 2/4: Normalizacja jednostek → 350 mA" },
+    { ref: "voltage", stage: "Etap 3/4: Zapis dowodu źródłowego → 2.0-3.0 V (str. 8)" },
+    { ref: "series", stage: "Etap 3/4: Zapis serii → HELIXEON Series - Color Series" },
+    { ref: "gpsr", stage: "Etap 4/4: Kontrola GPSR → brak w źródle → flaga BRAK DANYCH" },
+  ];
+
+  let demoTimer = null;
+  let demoIndex = 0;
+  let demoPlaying = false;
+
+  function highlightRef(ref, scanned = false) {
     pdfLines.forEach((el) => el.classList.toggle("is-active", el.dataset.ref === ref));
-    demoRows.forEach((el) => el.classList.toggle("is-active", el.dataset.ref === ref));
+    demoRows.forEach((el) => {
+      const match = el.dataset.ref === ref;
+      el.classList.toggle("is-active", match);
+      el.classList.toggle("is-scanned", scanned && match);
+    });
+  }
+
+  function moveScanBeam(ref) {
+    if (!scanBeam || !pdfContent) return;
+    const line = document.querySelector(`.pdf-line[data-ref="${ref}"]`);
+    if (!line) return;
+    const offset = line.getBoundingClientRect().top - pdfContent.getBoundingClientRect().top;
+    scanBeam.classList.add("is-running");
+    scanBeam.style.transform = `translateY(${Math.max(0, offset)}px)`;
+  }
+
+  function stopDemoAnimation(statusText) {
+    if (demoTimer) {
+      clearTimeout(demoTimer);
+      demoTimer = null;
+    }
+    demoPlaying = false;
+    if (playDemoBtn) playDemoBtn.textContent = "▶ Odtwórz animację ekstrakcji (10 s)";
+    if (scanBeam) scanBeam.classList.remove("is-running");
+    demoRows.forEach((el) => el.classList.remove("is-scanned"));
+    if (statusText && demoStage) demoStage.textContent = statusText;
+  }
+
+  function runNextDemoStep() {
+    if (!demoPlaying) return;
+    if (demoIndex < DEMO_STEPS.length) {
+      const step = DEMO_STEPS[demoIndex];
+      if (demoIndex === 0) switchSheet("dowody");
+      highlightRef(step.ref, true);
+      moveScanBeam(step.ref);
+      if (demoStage) demoStage.textContent = step.stage;
+      if (demoProgressBar) demoProgressBar.style.width = `${((demoIndex + 1) / DEMO_STEPS.length) * 100}%`;
+      demoIndex += 1;
+      demoTimer = setTimeout(runNextDemoStep, 1100);
+      return;
+    }
+
+    switchSheet("braki");
+    highlightRef("gpsr", true);
+    if (demoStage) {
+      demoStage.textContent = "Zakończono: 7/7 parametrów potwierdzonych w PDF, 1 pole oznaczone BRAK DANYCH (0 zgadywania).";
+    }
+    demoTimer = setTimeout(() => {
+      switchSheet("dowody");
+      stopDemoAnimation("Zakończono: 7/7 parametrów potwierdzonych w PDF, 1 pole oznaczone BRAK DANYCH (0 zgadywania).");
+    }, 1500);
+  }
+
+  if (playDemoBtn) {
+    playDemoBtn.addEventListener("click", () => {
+      if (demoPlaying) {
+        stopDemoAnimation("Animacja zatrzymana — możesz klikać wiersze ręcznie lub wznowić odtwarzanie.");
+        return;
+      }
+      demoPlaying = true;
+      demoIndex = 0;
+      playDemoBtn.textContent = "⏸ Zatrzymaj animację";
+      if (demoProgressBar) demoProgressBar.style.width = "0%";
+      runNextDemoStep();
+    });
   }
 
   [...pdfLines, ...demoRows].forEach((el) => {
-    el.addEventListener("mouseenter", () => highlightRef(el.dataset.ref));
-    el.addEventListener("click", () => highlightRef(el.dataset.ref));
+    el.addEventListener("mouseenter", () => {
+      if (!demoPlaying) highlightRef(el.dataset.ref);
+    });
+    el.addEventListener("click", () => {
+      if (demoPlaying) stopDemoAnimation();
+      highlightRef(el.dataset.ref);
+    });
   });
 
   // Lightbox
@@ -210,6 +301,67 @@
 
   if (applyCalcBtn) {
     applyCalcBtn.addEventListener("click", () => transferToForm(calcPkg ? calcPkg.value : "standard"));
+  }
+
+  // ROI Calculator
+  const roiSku = document.getElementById("roiSku");
+  const roiSkuVal = document.getElementById("roiSkuVal");
+  const roiMinPerSku = document.getElementById("roiMinPerSku");
+  const roiRate = document.getElementById("roiRate");
+  const roiRateVal = document.getElementById("roiRateVal");
+  const roiManualHours = document.getElementById("roiManualHours");
+  const roiManualCost = document.getElementById("roiManualCost");
+  const roiServiceCost = document.getElementById("roiServiceCost");
+  const roiSavings = document.getElementById("roiSavings");
+  const applyRoiBtn = document.getElementById("applyRoiBtn");
+
+  let recommendedRoiPkgKey = "standard";
+
+  function pickRecommendedPkgKey(skuCount) {
+    if (skuCount <= 150) return "pilotaz";
+    if (skuCount <= 1000) return "standard";
+    return "rozszerzony";
+  }
+
+  function renderRoi() {
+    if (!roiSku || !roiMinPerSku || !roiRate) return;
+    const skuCount = Number(roiSku.value);
+    const minPerSku = Number(roiMinPerSku.value);
+    const hourlyRate = Number(roiRate.value);
+
+    recommendedRoiPkgKey = pickRecommendedPkgKey(skuCount);
+    const pkg = PACKAGES[recommendedRoiPkgKey];
+
+    const hours = (skuCount * minPerSku) / 60;
+    const workDays = hours / 8;
+    const manualCost = Math.round(hours * hourlyRate);
+    const savings = manualCost - pkg.price;
+
+    if (roiSkuVal) roiSkuVal.textContent = `${formatPln(skuCount)} SKU`;
+    if (roiRateVal) roiRateVal.textContent = `${formatPln(hourlyRate)} zł/h`;
+    if (roiManualHours) {
+      roiManualHours.textContent = `${formatPln(Math.round(hours * 10) / 10)} godz. (~${formatPln(Math.round(workDays * 10) / 10)} dnia rob.)`;
+    }
+    if (roiManualCost) roiManualCost.textContent = `${formatPln(manualCost)} zł`;
+    if (roiServiceCost) roiServiceCost.textContent = `${formatPln(pkg.price)} zł netto — pakiet ${pkg.name}`;
+    if (roiSavings) {
+      roiSavings.textContent =
+        savings > 0
+          ? `${formatPln(savings)} zł netto`
+          : "0 zł (przy małym zakresie zacznij od Próbki 0 zł lub Pilotażu 490 zł)";
+    }
+  }
+
+  [roiSku, roiMinPerSku, roiRate].forEach((el) => {
+    if (el) {
+      el.addEventListener("input", renderRoi);
+      el.addEventListener("change", renderRoi);
+    }
+  });
+  renderRoi();
+
+  if (applyRoiBtn) {
+    applyRoiBtn.addEventListener("click", () => transferToForm(recommendedRoiPkgKey));
   }
 
   // Order form

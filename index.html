@@ -213,13 +213,24 @@
           <p>Kliknij lub najedź wiersz w arkuszu po prawej stronie (albo linię na karcie PDF po lewej), aby prześledzić dokładny ślad dowodowy produktu <code>HMHP-E1HR</code>.</p>
         </div>
 
+        <div class="demo-player" aria-label="Odtwarzacz prezentacji procesu ekstrakcji PDF">
+          <div class="demo-player-top">
+            <button type="button" class="btn btn-primary btn-sm" id="playDemoBtn">▶ Odtwórz animację ekstrakcji (10 s)</button>
+            <span class="demo-stage" id="demoStage" aria-live="polite">Gotowe do odtworzenia: kliknij, aby zobaczyć krok po kroku odczyt PDF → normalizację → kontrolę BRAK DANYCH.</span>
+          </div>
+          <div class="demo-progress" aria-hidden="true">
+            <div class="demo-progress-bar" id="demoProgressBar"></div>
+          </div>
+        </div>
+
         <div class="demo-shell">
           <div class="pdf-box">
             <div class="box-bar">
               <span class="box-title">1. Dokument źródłowy (PDF)</span>
               <span class="badge-info">WEJŚCIE</span>
             </div>
-            <div class="pdf-content">
+            <div class="pdf-content" id="pdfContent">
+              <div class="scan-beam" id="scanBeam" aria-hidden="true"></div>
               <div class="pdf-meta">
                 Plik: <strong>helio-katalog-2011.pdf</strong> | Strona: <strong>8</strong><br />
                 Sekcja: <strong>HELIXEON Series - Color Series</strong> | SKU: <code>HMHP-E1HR</code>
@@ -382,6 +393,64 @@
             </tbody>
           </table>
         </div>
+
+        <div class="roi-card" aria-label="Kalkulator zwrotu z inwestycji (ROI)">
+          <div class="roi-controls">
+            <h3>Kalkulator zwrotu z inwestycji (ROI) — ile godzin i pieniędzy oszczędzasz?</h3>
+            <p class="roi-sub">Przesuń suwaki, aby porównać koszt ręcznego przepisywania kart PDF z pakietem CatalogBoost AI.</p>
+
+            <div class="roi-field">
+              <div class="roi-label-row">
+                <label for="roiSku">Liczba produktów (<abbr class="sku-term" title="SKU — unikalny kod produktu lub wariantu">SKU</abbr>) do uzupełnienia</label>
+                <strong class="roi-val" id="roiSkuVal">1&nbsp;000 SKU</strong>
+              </div>
+              <input type="range" id="roiSku" class="roi-range" min="150" max="2500" step="50" value="1000" />
+            </div>
+
+            <div class="roi-field">
+              <label for="roiMinPerSku">Średni czas ręcznego przepisania 1 produktu z PDF / zdjęcia</label>
+              <select id="roiMinPerSku" class="roi-select">
+                <option value="4">4 min / produkt (proste karty)</option>
+                <option value="6" selected>6 min / produkt (standardowe karty techniczne)</option>
+                <option value="8">8 min / produkt (tabele + normy + GPSR)</option>
+                <option value="12">12 min / produkt (wielostronicowe katalogi i zdjęcia)</option>
+              </select>
+            </div>
+
+            <div class="roi-field">
+              <div class="roi-label-row">
+                <label for="roiRate">Koszt roboczogodziny pracownika (netto)</label>
+                <strong class="roi-val" id="roiRateVal">70 zł/h</strong>
+              </div>
+              <input type="range" id="roiRate" class="roi-range" min="40" max="150" step="5" value="70" />
+            </div>
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-metrics">
+              <div class="roi-metric">
+                <span>Czas pracy ręcznej</span>
+                <strong id="roiManualHours">100 godz. (~12,5 dnia rob.)</strong>
+              </div>
+              <div class="roi-metric">
+                <span>Koszt pracy ręcznej</span>
+                <strong id="roiManualCost">7&nbsp;000 zł</strong>
+              </div>
+              <div class="roi-metric">
+                <span>Koszt w CatalogBoost AI</span>
+                <strong id="roiServiceCost">1&nbsp;590 zł netto — pakiet Standard</strong>
+              </div>
+            </div>
+
+            <div class="roi-savings">
+              <span>Szacowana oszczędność netto</span>
+              <strong id="roiSavings">5&nbsp;410 zł netto</strong>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="applyRoiBtn">Dobierz ten pakiet w formularzu →</button>
+            <p class="roi-note">Wyliczenie na podstawie ustawionych przez Ciebie założeń (czas i stawka godzinowa są w pełni edytowalne).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -395,7 +464,7 @@
         </div>
 
         <div class="sku-callout" role="note">
-          <strong>Co to jest SKU?</strong> To 1 konkretny produkt lub jego wariant w Twoim sklepie (z własnym kodem/indeksem magazynowym) — np. ta sama lampa LED w wersji <code>10 W</code> i <code>20 W</code> to <strong>2 SKU</strong>.
+          <strong>Co to jest SKU i co daje Twojemu sklepowi?</strong> To unikalny kod konkretnego produktu lub jego wariantu (np. lampa LED <code>10 W</code> i <code>20 W</code> to <strong>2 SKU</strong>). Daje Ci <strong>pełną identyfikowalność towaru, aktualną kontrolę stanów magazynowych oraz zero kosztownych pomyłek</strong> w filtrach i zamówieniach.
         </div>
 
         <div class="pricing-grid">
@@ -646,7 +715,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              <strong>SKU</strong> (jednostka magazynowa) to 1 konkretny produkt lub jego osobny wariant w sklepie z własnym kodem/indeksem — na przykład ta sama lampa w dwóch mocach lub ten sam but w trzech rozmiarach to odpowiednio 2 lub 3 SKU. Bezpłatna próbka 10 SKU oznacza więc 10 wybranych pozycji z Twojego katalogu PDF.
+              <strong>SKU</strong> to unikalny kod przypisany do konkretnego produktu lub jego wariantu w sklepie (np. ta sama lampa w dwóch mocach lub ten sam but w trzech rozmiarach to odpowiednio 2 lub 3 SKU). Takie uporządkowanie daje Ci <strong>pełną identyfikowalność towaru, aktualną informację o stanie magazynowym oraz brak kosztownych pomyłek</strong> przy filtrach i kompletowaniu zamówień. Bezpłatna próbka 10 SKU oznacza 10 wybranych pozycji z Twojego katalogu PDF.
             </div>
           </div>
 

@@ -640,6 +640,45 @@ textarea {
 }
 
 /* Interactive Demo */
+.demo-player {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-player-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.demo-stage {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.demo-progress {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.demo-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sky-500), var(--emerald-500));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
 .demo-shell {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -674,8 +713,28 @@ textarea {
 }
 
 .pdf-content {
+  position: relative;
   padding: 1.15rem;
   background: #fdfefe;
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: 0;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.06), rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.06));
+  border-top: 2px solid var(--sky-500);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0);
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+.scan-beam.is-running {
+  opacity: 1;
 }
 
 .pdf-meta {
@@ -791,6 +850,10 @@ textarea {
   background: #e0f2fe;
 }
 
+.demo-row.is-scanned {
+  box-shadow: inset 3px 0 0 var(--sky-500);
+}
+
 .demo-actions {
   display: flex;
   flex-wrap: wrap;
@@ -837,6 +900,143 @@ textarea {
 .market-table tr.is-featured td:first-child {
   color: var(--sky-700);
   font-weight: 700;
+}
+
+/* ROI Calculator */
+.roi-card {
+  margin-top: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sky-600);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.65rem;
+  align-items: start;
+}
+
+.roi-controls h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  color: var(--navy-900);
+}
+
+.roi-sub {
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.roi-field {
+  margin-bottom: 1rem;
+}
+
+.roi-field:last-child {
+  margin-bottom: 0;
+}
+
+.roi-field label {
+  display: block;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 0.35rem;
+}
+
+.roi-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.roi-val {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--sky-700);
+}
+
+.roi-range {
+  width: 100%;
+  accent-color: var(--sky-600);
+  cursor: pointer;
+}
+
+.roi-select {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.roi-results {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.roi-metrics {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.roi-metric {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.roi-metric strong {
+  font-family: var(--font-mono);
+  color: var(--navy-900);
+  font-size: 0.92rem;
+}
+
+.roi-savings {
+  background: var(--emerald-50);
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+}
+
+.roi-savings span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--emerald-700);
+}
+
+.roi-savings strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--emerald-700);
+  font-family: var(--font-mono);
+}
+
+.roi-note {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--text-soft);
 }
 
 /* Pricing + Calculator */
@@ -1373,6 +1573,7 @@ abbr.sku-term {
 @media (max-width: 1024px) {
   .hero-grid,
   .demo-shell,
+  .roi-card,
   .calc-card,
   .order-grid {
     grid-template-columns: 1fr;
@@ -1430,5 +1631,12 @@ abbr.sku-term {
   .trust-grid,
   .form-row-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam,
+  .demo-progress-bar {
+    transition: none;
   }
 }
