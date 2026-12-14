@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji) dla B2B</title>
+  <meta name="description" content="Masowa ekstrakcja twardych parametrów technicznych i ostrzeżeń GPSR z kart katalogowych PDF oraz zdjęć tabliczek do CSV (UTF-8 BOM) i 3-arkuszowego XLSX. Bezpłatna próbka 10 SKU w 24 h." />
+  <meta property="og:title" content="CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)" />
+  <meta property="og:description" content="Ustandaryzowane pliki CSV i XLSX z kolumną dowodową (Evidence Trail) i flagą BRAK DANYCH zamiast zgadywania parametrów. Dla Shoper, IdoSell, WooCommerce, PrestaShop i BaseLinker." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/portfolio_useme_pdf_to_catalog.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar" id="topNav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/favicon.svg" alt="Logo CatalogBoost AI" class="brand-icon" />
+        <span class="brand-text">
+          <span class="brand-title">CatalogBoost AI</span>
+          <span class="brand-sub">PDF/Foto-to-Catalog</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+        Menu ☰
+      </button>
+
+      <nav class="nav-links" id="navMenu" aria-label="Nawigacja główna">
+        <a href="#rozwiazanie">Rozwiązanie</a>
+        <a href="#demo">Demo PDF → XLSX</a>
+        <a href="#porownanie">Porównanie</a>
+        <a href="#cennik">Cennik</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download class="btn btn-outline-light btn-sm">Pobierz PDF</a>
+        <a href="#zamowienie" class="btn btn-primary btn-sm">Próbka 10 SKU (0 zł)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>Shoper • IdoSell • PrestaShop • WooCommerce • BaseLinker</span>
+          </div>
+          <h1>
+            Karty PDF i zdjęcia tabliczek zmienione w <span class="accent">czysty CSV i XLSX</span> — Zero Halucynacji
+          </h1>
+          <p class="hero-lead">
+            Wyciągamy twarde parametry techniczne, normy i ostrzeżenia GPSR bezpośrednio z dokumentów producentów. Każda wartość ma ślad dowodowy (plik i stronę), a brak parametru daje jawną flagę <code>BRAK DANYCH</code> zamiast zgadywania.
+          </p>
+          <div class="hero-cta">
+            <a href="#zamowienie" class="btn btn-primary">Zamów bezpłatną próbkę 10 SKU (0 zł)</a>
+            <a href="#demo" class="btn btn-outline-light">Zobacz demo na prawdziwym PDF</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-value">0 zł / 24 h</div>
+              <div class="metric-label">Próbka na 10 SKU z Twoich kart PDF</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">100% dowodów</div>
+              <div class="metric-label">Plik, strona i tabela przy każdym polu</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">BRAK DANYCH</div>
+              <div class="metric-label">Osobny arkusz do szybkiej weryfikacji</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-preview" aria-label="Podgląd wyniku ekstrakcji dla produktu HMHP-E1HR">
+          <div class="preview-top">
+            <span>helio-katalog-2011.pdf • str. 8</span>
+            <span class="preview-pill">ZERO HALUCYNACJI</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-row">
+              <div>
+                <div class="preview-key">Kod SKU / Produkt</div>
+                <div class="preview-val">HMHP-E1HR — Dioda LED Helixeon 1W</div>
+              </div>
+              <span class="badge-ok">ZWERYFIKOWANE</span>
+              <div class="preview-src">Dowód: helio-katalog-2011.pdf, str. 8</div>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="preview-key">Moc / Strumień / Barwa</div>
+                <div class="preview-val">1 W | 55 lm | Red (610-630 nm)</div>
+              </div>
+              <span class="badge-info">ZNORMALIZOWANE</span>
+              <div class="preview-src">Dowód: tabela Color Series, str. 8</div>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="preview-key">Prąd i napięcie przewodzenia</div>
+                <div class="preview-val">350 mA | 2.0-3.0 V</div>
+              </div>
+              <span class="badge-ok">ZWERYFIKOWANE</span>
+              <div class="preview-src">Dowód: tabela Color Series, str. 8</div>
+            </div>
+            <div class="preview-row preview-row-warn">
+              <div>
+                <div class="preview-key">Ostrzeżenia producenta (GPSR)</div>
+                <div class="preview-val">BRAK DANYCH</div>
+              </div>
+              <span class="badge-warn">BRAK ZGADYWANIA</span>
+              <div class="preview-src">Przekazano do arkusza Do_Weryfikacji_BRAK_DANYCH</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BRANŻE -->
+    <section class="industries-strip" aria-label="Obsługiwane branże B2B">
+      <div class="container industries-inner">
+        <span class="industries-label">Dla polskich sklepów i hurtowni:</span>
+        <div class="industries-tags">
+          <span class="industry-tag">Oświetlenie LED</span>
+          <span class="industry-tag">BHP i ŚOI</span>
+          <span class="industry-tag">Hydraulika i HVAC</span>
+          <span class="industry-tag">Automatyka przemysłowa</span>
+          <span class="industry-tag">Części zamienne AGD / Ogród / GSM</span>
+          <span class="industry-tag">Akcesoria motoryzacyjne</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM VS ROZWIĄZANIE -->
+    <section class="section" id="rozwiazanie">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dlaczego nie zwykły generator AI</span>
+          <h2>Czego nie robi AI w panelach sklepowych i na czym polega zasada Zero Halucynacji</h2>
+          <p>Panele e-commerce piszą ogólne opisy z nazwy i jednego zdjęcia, ale nie wyciągają bezpiecznie danych z wielostronicowych cenników PDF ani tabliczek znamionowych.</p>
+        </div>
+
+        <div class="compare-pair">
+          <article class="panel-card panel-problem">
+            <h3>Ryzyko typowych automatów AI w sklepach</h3>
+            <ul class="check-list">
+              <li>Nie czytają masowo wielostronicowych katalogów PDF i zdjęć etykiet.</li>
+              <li>Zmyślają napięcia, gwinty, normy (np. EN ISO) lub kompatybilność części, generując zwroty i reklamacje.</li>
+              <li>Mieszają jednostki (<code>12V</code>, <code>12 V</code>, <code>12VDC</code>), co rozbija filtry sklepowe i mapowanie Allegro.</li>
+              <li>Nie podają źródła parametru — przed publikacją nie masz jak sprawdzić, skąd pochodzi wartość.</li>
+            </ul>
+          </article>
+
+          <article class="panel-card panel-solution">
+            <h3>Standard CatalogBoost AI (Zero Halucynacji)</h3>
+            <ul class="check-list">
+              <li>Masowa ekstrakcja twardych parametrów bezpośrednio z PDF-ów, arkuszy Excel/XML i zdjęć etykiet.</li>
+              <li>Każda wartość ma <strong>kolumnę dowodową (Evidence Trail)</strong> wskazującą plik, stronę i tabelę.</li>
+              <li>Brak danej w dokumencie producenta daje jawną flagę <code>BRAK DANYCH</code> zamiast domysłów.</li>
+              <li>Gotowy eksport <strong>CSV (UTF-8 BOM, średnik)</strong> + <strong>3-arkuszowy XLSX</strong> bez grzebania w panelu sklepu.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-num">01 / EKSTRAKCJA</div>
+            <h4>Twarde parametry techniczne</h4>
+            <p>Wymiary, moce, napięcia, gwinty, normy bezpieczeństwa, kody OEM i kompatybilność modeli.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">02 / DOWODY</div>
+            <h4>Kolumna Evidence Trail</h4>
+            <p>Przy każdej wartości dokładne wskazanie źródła: np. <code>katalog.pdf, str. 8</code> lub <code>foto_1.jpg</code>.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">03 / KONTROLA</div>
+            <h4>Twarda flaga BRAK DANYCH</h4>
+            <p>Brakujące pola trafiają do osobnego arkusza <code>Do_Weryfikacji_BRAK_DANYCH</code> zamiast halucynacji.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">04 / FILTRY</div>
+            <h4>Normalizacja słowników</h4>
+            <p>Ujednolicenie jednostek pod filtry fasetowe Shoper / IdoSell / Woo / PrestaShop oraz taksonomię Allegro.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">05 / GPSR</div>
+            <h4>Wierna ekstrakcja ostrzeżeń</h4>
+            <p>Przeniesienie literalnych ostrzeżeń i danych producenta z PDF-ów klienta (bez doradztwa prawnego).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAKTYWNE DEMO -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Zweryfikowany przykład na realnym pliku</span>
+          <h2>Zobacz na żywo: Karta PDF → 3-arkuszowy XLSX z dowodami</h2>
+          <p>Kliknij lub najedź wiersz w arkuszu po prawej stronie (albo linię na karcie PDF po lewej), aby prześledzić dokładny ślad dowodowy produktu <code>HMHP-E1HR</code>.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="pdf-box">
+            <div class="box-bar">
+              <span class="box-title">1. Dokument źródłowy (PDF)</span>
+              <span class="badge-info">WEJŚCIE</span>
+            </div>
+            <div class="pdf-content">
+              <div class="pdf-meta">
+                Plik: <strong>helio-katalog-2011.pdf</strong> | Strona: <strong>8</strong><br />
+                Sekcja: <strong>HELIXEON Series - Color Series</strong> | SKU: <code>HMHP-E1HR</code>
+              </div>
+              <div class="pdf-lines" id="pdfLines">
+                <div class="pdf-line" data-ref="power"><span>Power (Moc):</span><strong>1 W</strong></div>
+                <div class="pdf-line" data-ref="color"><span>Color (Barwa):</span><strong>Red</strong></div>
+                <div class="pdf-line" data-ref="wavelength"><span>Dominant Wavelength:</span><strong>610-630 nm</strong></div>
+                <div class="pdf-line" data-ref="luminous"><span>Luminous Flux (Strumień):</span><strong>55 lm</strong></div>
+                <div class="pdf-line" data-ref="current"><span>Forward Current (Prąd):</span><strong>350 mA</strong></div>
+                <div class="pdf-line" data-ref="voltage"><span>Forward Voltage (Napięcie):</span><strong>2.0-3.0 V</strong></div>
+                <div class="pdf-line" data-ref="series"><span>Seria katalogowa:</span><strong>HELIXEON Series - Color Series</strong></div>
+                <div class="pdf-line" data-ref="gpsr"><span>Ostrzeżenia GPSR w tabeli:</span><strong>brak wpisu w źródle</strong></div>
+              </div>
+              <p class="pdf-hint">W pliku wynikowym każde z 7 znalezionych pól otrzymuje dokładny odsyłacz do strony 8, a puste pole GPSR otrzymuje flagę <code>BRAK DANYCH</code>.</p>
+            </div>
+          </div>
+
+          <div class="xlsx-box">
+            <div class="box-bar">
+              <span class="box-title">2. Wynik wyjściowy (test_neoled.xlsx / .csv)</span>
+              <span class="badge-ok">WYJŚCIE IMPORTU</span>
+            </div>
+
+            <div class="sheet-tabs" role="tablist" aria-label="Arkusze pliku XLSX">
+              <button type="button" class="sheet-tab" role="tab" aria-selected="true" data-sheet="dowody">Dowody_Zrodlowe</button>
+              <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-sheet="dane">Dane_Produktow</button>
+              <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-sheet="braki">Do_Weryfikacji_BRAK_DANYCH</button>
+            </div>
+
+            <div class="sheet-panel is-active" id="sheet-dowody" role="tabpanel">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Parametr</th>
+                      <th>Wartość</th>
+                      <th>Jedn.</th>
+                      <th>Zrodlo_Dowodowe (Evidence Trail)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="demo-row" data-ref="power"><td><code>HMHP-E1HR</code></td><td>Moc</td><td><strong>1</strong></td><td><code>W</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row" data-ref="color"><td><code>HMHP-E1HR</code></td><td>Kolor</td><td><strong>Red</strong></td><td>—</td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row" data-ref="wavelength"><td><code>HMHP-E1HR</code></td><td>Długość fali</td><td><strong>610-630</strong></td><td><code>nm</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row" data-ref="luminous"><td><code>HMHP-E1HR</code></td><td>Strumień świetlny</td><td><strong>55</strong></td><td><code>lm</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row" data-ref="current"><td><code>HMHP-E1HR</code></td><td>Prąd przewodzenia</td><td><strong>350</strong></td><td><code>mA</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row" data-ref="voltage"><td><code>HMHP-E1HR</code></td><td>Napięcie przewodzenia</td><td><strong>2.0-3.0</strong></td><td><code>V</code></td><td><code>helio-katalog-2011.pdf, str. 8, tabela Color Series</code></td></tr>
+                    <tr class="demo-row" data-ref="series"><td><code>HMHP-E1HR</code></td><td>Seria</td><td><strong>HELIXEON Series - Color Series</strong></td><td>—</td><td><code>helio-katalog-2011.pdf, str. 8</code></td></tr>
+                    <tr class="demo-row" data-ref="gpsr"><td><code>HMHP-E1HR</code></td><td>Ostrzeżenia GPSR</td><td><span class="badge-warn">BRAK DANYCH</span></td><td>—</td><td><span class="badge-ok">ZWERYFIKOWANE</span> (brak w 7/7 polach zgadywania)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sheet-panel" id="sheet-dane" role="tabpanel">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Nazwa produktu</th>
+                      <th>Moc</th>
+                      <th>Strumień</th>
+                      <th>Barwa / Fala</th>
+                      <th>Zasilanie</th>
+                      <th>Status GPSR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="demo-row" data-ref="power">
+                      <td><code>HMHP-E1HR</code></td>
+                      <td>Dioda LED Helixeon emiter Czerwona 1W</td>
+                      <td><code>1 W</code></td>
+                      <td><code>55 lm</code></td>
+                      <td><code>Red | 610-630 nm</code></td>
+                      <td><code>350 mA | 2.0-3.0 V</code></td>
+                      <td><span class="badge-warn">BRAK DANYCH</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sheet-panel" id="sheet-braki" role="tabpanel">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Brakujące pole</th>
+                      <th>Wpisana flaga</th>
+                      <th>Powód i wymagana akcja</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="demo-row" data-ref="gpsr">
+                      <td><code>HMHP-E1HR</code></td>
+                      <td>Ostrzeżenia i dane GPSR</td>
+                      <td><span class="badge-warn">BRAK DANYCH</span></td>
+                      <td>Brak ostrzeżeń bezpieczeństwa na str. 8 karty <code>helio-katalog-2011.pdf</code> — do uzupełnienia z osobnej deklaracji producenta.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="demo-actions">
+              <button type="button" class="btn btn-dark btn-sm" id="openLightboxBtn">Powiększ oryginalny zrzut próbki (PNG)</button>
+              <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download class="btn btn-outline btn-sm">Pobierz kartę ofertową (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORÓWNANIE Z RYNKIEM -->
+    <section class="section" id="porownanie">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kalkulacja opłacalności</span>
+          <h2>Dlaczego to się opłaca w porównaniu z agencją i automatami w panelach</h2>
+          <p>Zestawienie realnych kosztów oraz bezpieczeństwa danych dla katalogu liczącego <strong>1 000 SKU</strong>.</p>
+        </div>
+
+        <div class="market-table-wrap">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>Rozwiązanie</th>
+                <th>Koszt za 1 000 SKU</th>
+                <th>Czyta wielostronicowe PDF i zdjęcia?</th>
+                <th>Kolumna dowodowa „skąd parametr”?</th>
+                <th>Kontrola nad halucynacjami</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Agencja / copywriter B2B</td>
+                <td>30 000 – 120 000 zł</td>
+                <td>Ręcznie (bardzo wolno)</td>
+                <td>Brak</td>
+                <td>Zależna od człowieka</td>
+              </tr>
+              <tr>
+                <td>Automaty AI w panelach (BaseLinker / Shoper / Apilo)</td>
+                <td>1 750 – 5 000 zł (lub limity)</td>
+                <td>Nie (tylko tytuł + krótki opis + 1 zdjęcie)</td>
+                <td>Brak</td>
+                <td>Niska (często zgaduje parametry)</td>
+              </tr>
+              <tr class="is-featured">
+                <td>CatalogBoost AI (PDF/Foto-to-Catalog)</td>
+                <td>1 590 zł netto (pakiet Standard)</td>
+                <td>Tak (PDF + tabele + zdjęcia tabliczek)</td>
+                <td>Tak (plik + strona + tabela)</td>
+                <td>Twarda flaga <code>BRAK DANYCH</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENNIK I KALKULATOR -->
+    <section class="section section-alt" id="cennik">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Przejrzysta drabinka pakietów</span>
+          <h2>Pakiety netto (faktura VAT przez Useme lub B2B) i kalkulator wyceny</h2>
+          <p>Zaczynasz od bezpłatnej próbki 10 SKU z własnych plików, a przy płatnych pakietach dostajesz podgląd wyniku przed opłaceniem faktury.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pkg-card">
+            <h3 class="pkg-name">Próbka Testowa</h3>
+            <div class="pkg-sku">10 SKU • do 24 h</div>
+            <div class="pkg-price">0 zł</div>
+            <div class="pkg-rate">Wyłącznie na prośbę klienta</div>
+            <ul class="pkg-list">
+              <li>Ekstrakcja z 1–2 kart PDF lub zdjęć</li>
+              <li>Pełny format CSV (UTF-8 BOM) + XLSX</li>
+              <li>Kolumna dowodowa i flaga <code>BRAK DANYCH</code></li>
+            </ul>
+            <button type="button" class="btn btn-outline choose-pkg-btn" data-pkg="probka">Zamów próbkę 0 zł</button>
+          </article>
+
+          <article class="pkg-card">
+            <h3 class="pkg-name">Pilotaż</h3>
+            <div class="pkg-sku">150 SKU • 48 h</div>
+            <div class="pkg-price">490 zł <span>netto</span></div>
+            <div class="pkg-rate">~3,27 zł netto / SKU</div>
+            <ul class="pkg-list">
+              <li>Pierwsze wdrożenie kategorii bez ryzyka</li>
+              <li>Normalizacja jednostek pod filtry sklepu</li>
+              <li>Podgląd wyniku przed opłatą faktury</li>
+            </ul>
+            <button type="button" class="btn btn-outline choose-pkg-btn" data-pkg="pilotaz">Wybierz Pilotaż</button>
+          </article>
+
+          <article class="pkg-card is-popular">
+            <span class="pkg-ribbon">NAJCZĘŚCIEJ WYBIERANY</span>
+            <h3 class="pkg-name">Standard</h3>
+            <div class="pkg-sku">1 000 SKU • 3–5 dni</div>
+            <div class="pkg-price">1 590 zł <span>netto</span></div>
+            <div class="pkg-rate">~1,59 zł netto / SKU</div>
+            <ul class="pkg-list">
+              <li>Pełne uporządkowanie działu przed sezonem</li>
+              <li>Mapowanie słowników pod sklep i Allegro</li>
+              <li>Osobny arkusz <code>Do_Weryfikacji_BRAK_DANYCH</code></li>
+            </ul>
+            <button type="button" class="btn btn-primary choose-pkg-btn" data-pkg="standard">Wybierz Standard</button>
+          </article>
+
+          <article class="pkg-card">
+            <h3 class="pkg-name">Rozszerzony</h3>
+            <div class="pkg-sku">2 500 SKU • 5–7 dni</div>
+            <div class="pkg-price">2 990 zł <span>netto</span></div>
+            <div class="pkg-rate">~1,20 zł netto / SKU</div>
+            <ul class="pkg-list">
+              <li>Kompleksowa migracja katalogu hurtowni</li>
+              <li>Priorytetowa weryfikacja norm i kompatybilności</li>
+              <li>Gotowe pliki CSV + 3-arkuszowy XLSX</li>
+            </ul>
+            <button type="button" class="btn btn-outline choose-pkg-btn" data-pkg="rozszerzony">Wybierz Rozszerzony</button>
+          </article>
+        </div>
+
+        <div class="calc-card" aria-label="Interaktywny kalkulator wyceny">
+          <div>
+            <h3>Interaktywny kalkulator wyceny i opcji dodatkowych</h3>
+            <p class="calc-sub">Dobierz pakiet i opcjonalne rozszerzenia, a następnie przenieś gotową konfigurację do formularza zgłoszeniowego.</p>
+            <div class="calc-controls">
+              <div>
+                <label for="calcPkg" class="calc-label">Pakiet bazowy</label>
+                <select id="calcPkg" class="calc-select">
+                  <option value="probka">Próbka Testowa (10 SKU) — 0 zł</option>
+                  <option value="pilotaz">Pilotaż (150 SKU) — 490 zł netto</option>
+                  <option value="standard" selected>Standard (1 000 SKU) — 1 590 zł netto</option>
+                  <option value="rozszerzony">Rozszerzony (2 500 SKU) — 2 990 zł netto</option>
+                </select>
+              </div>
+
+              <label class="calc-check">
+                <input type="checkbox" id="calcGpsr" />
+                <span><strong>Mapowanie danych GPSR z PDF / etykiet producenta (+290 zł netto)</strong><br />Przeniesienie ostrzeżeń i danych producenta do pól importowych Shoper / IdoSell / Allegro.</span>
+              </label>
+
+              <div class="calc-check" style="display:block;">
+                <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;">
+                  <input type="checkbox" id="calcLoc" />
+                  <span><strong>Lokalizacja karty produktu na własny sklep WWW (+0,60 zł / SKU / język)</strong><br />Eksport spójnych kart produktowych (np. CZ, SK, DE, EN) przy zachowaniu walidacji liczb.</span>
+                </label>
+                <div class="calc-langs" id="calcLangWrap" hidden>
+                  <label for="calcLangs" class="calc-label">Liczba języków obcych</label>
+                  <select id="calcLangs" class="calc-select">
+                    <option value="1">1 język (+0,60 zł / SKU)</option>
+                    <option value="2">2 języki (+1,20 zł / SKU)</option>
+                    <option value="3">3 języki (+1,80 zł / SKU)</option>
+                    <option value="4">4 języki (+2,40 zł / SKU)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="calc-note">Potrzebujesz stałej aktualizacji nowych dostaw / cenników PDF? Mikro-serwis cykliczny od <strong>350 zł netto / mies.</strong></p>
+          </div>
+
+          <div class="calc-summary">
+            <div class="calc-total-label">Szacowana wartość pakietu</div>
+            <div class="calc-total" id="calcTotal">1 590 zł netto</div>
+            <div class="calc-meta">
+              <span id="calcPerSku">Stawka: ~1,59 zł / SKU</span>
+              <span id="calcEta">Realizacja: 3–5 dni</span>
+            </div>
+            <p class="calc-breakdown" id="calcBreakdown">Pakiet bazowy Standard (1 000 SKU): 1 590 zł netto.</p>
+            <button type="button" class="btn btn-primary" id="applyCalcBtn" style="width:100%;">Przenieś konfigurację do zgłoszenia →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCES I GWARANCJE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Bezpieczne wdrożenie</span>
+          <h2>Przebieg współpracy i gwarancje przed zapłatą</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Próbka 10 SKU (0 zł)</h3>
+            <p>Przesyłasz 1–2 karty PDF lub zdjęcia etykiet, a w 24 h sprawdzasz jakość na własnym asortymencie.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Ekstrakcja i raport braków</h3>
+            <p>Przetwarzamy cały wsad, ujednolicamy jednostki i oznaczamy braki w źródle flagą <code>BRAK DANYCH</code>.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Podgląd przed opłatą</h3>
+            <p>Otrzymujesz raport kompletności i podgląd wyników przed opłaceniem faktury VAT przez Useme.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">4</div>
+            <h3>Wydanie CSV i XLSX</h3>
+            <p>Po rozliczeniu odbierasz kompletny plik CSV (UTF-8 BOM) i 3-arkuszowy XLSX bez ingerencji w panel sklepu.</p>
+          </article>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h4>Zero ryzyka dla produkcyjnego sklepu</h4>
+            <p>Nie logujemy się do panelu administracyjnego sklepu i nie ryzykujemy nadpisania cen ani stanów magazynowych.</p>
+          </article>
+          <article class="trust-card">
+            <h4>Poufność danych technicznych</h4>
+            <p>Dokumenty przetwarzamy w izolowanych projektach Google Cloud Vertex AI — bez trenowania publicznych modeli na bazie klienta.</p>
+          </article>
+          <article class="trust-card">
+            <h4>Gwarancja korekty błędów</h4>
+            <p>Obejmuje bezpłatną poprawę błędów ekstrakcji wynikających z winy narzędzia w ramach opłaconego pakietu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARZ ZAMÓWIENIA PRÓBKI -->
+    <section class="section section-alt" id="zamowienie">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Start w 24 godziny</span>
+          <h2>Zamów bezpłatną próbkę 10 SKU (0 zł)</h2>
+          <p>Wypełnij zgłoszenie — strona przygotuje gotową wiadomość do wysłania na <code>kamil87przybylski@gmail.com</code> (lub skopiuje ją jednym kliknięciem do schowka).</p>
+        </div>
+
+        <div class="order-grid">
+          <form class="form-card" id="sampleForm">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="company">Nazwa firmy / sklepu *</label>
+                <input id="company" type="text" required placeholder="np. Hurtownia Techniczna Sp. z o.o." />
+              </div>
+              <div class="field">
+                <label for="storeUrl">Adres WWW sklepu *</label>
+                <input id="storeUrl" type="url" required placeholder="https://twojsklep.pl" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="platform">Platforma sklepu</label>
+                <select id="platform">
+                  <option value="Shoper">Shoper</option>
+                  <option value="IdoSell">IdoSell</option>
+                  <option value="PrestaShop">PrestaShop</option>
+                  <option value="WooCommerce">WooCommerce</option>
+                  <option value="BaseLinker">BaseLinker</option>
+                  <option value="Inna / własna">Inna / własna</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="selectedPackage">Wybrany pakiet / wariant</label>
+                <input id="selectedPackage" type="text" value="Próbka Testowa (10 SKU — 0 zł) / docelowo: Standard" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pdfLink">Link do karty katalogowej PDF / cennika lub opis 10 SKU do próbki</label>
+              <textarea id="pdfLink" rows="3" placeholder="Wklej URL karty PDF lub wskaż 10 produktów ze sklepu (możesz też załączyć plik PDF bezpośrednio w e-mailu)"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="replyEmail">Adres e-mail do odesłania próbki CSV/XLSX *</label>
+              <input id="replyEmail" type="email" required placeholder="imie@firma.pl" />
+            </div>
+
+            <label class="consent-box">
+              <input id="pkeConsent" type="checkbox" required />
+              <span>Wyrażam wyraźną zgodę na kontakt zwrotny drogą elektroniczną w celu wykonania i odesłania bezpłatnej próbki 10 SKU oraz przedstawienia oferty handlowej (art. 398 Prawa komunikacji elektronicznej).</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Przygotuj e-mail zgłoszeniowy (0 zł)</button>
+              <button type="button" class="btn btn-outline" id="copyBtn">Kopiuj treść zgłoszenia</button>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="contact-card">
+            <h3>Bezpośredni kontakt B2B</h3>
+            <a href="mailto:kamil87przybylski@gmail.com?subject=Pr%C3%B3bka%2010%20SKU%20CatalogBoost%20AI" class="contact-mail">kamil87przybylski@gmail.com</a>
+            <ul class="contact-list">
+              <li><strong>Rozliczenie:</strong> faktura VAT B2B przez Useme Flex lub umowa bezpośrednia.</li>
+              <li><strong>Czas próbki 10 SKU:</strong> do 24 godzin roboczych.</li>
+              <li><strong>Format dostawy:</strong> CSV (UTF-8 BOM, separator <code>;</code>) oraz 3-arkuszowy XLSX.</li>
+              <li><strong>Uwaga:</strong> formularz działa lokalnie w przeglądarce i nie przesyła danych bez wysłania przez Ciebie wiadomości e-mail.</li>
+            </ul>
+            <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download class="btn btn-dark" style="width:100%;">Pobierz kartę ofertową PDF</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Najczęstsze pytania</span>
+          <h2>FAQ — wdrożenie i rozliczenie</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Jak wygląda odbiór wyniku i płatność przy pakietach płatnych?</span>
+              <span class="faq-plus" aria-hidden="true">−</span>
+            </button>
+            <div class="faq-panel">
+              Najpierw możesz zamówić bezpłatną próbkę 10 SKU. Przy pakiecie płatnym (490 / 1 590 / 2 990 zł netto) po przetworzeniu bazy otrzymujesz raport kompletności (liczba parametrów i pozycje <code>BRAK DANYCH</code>) oraz podgląd wyników z zasłoniętą częścią kolumn/wierszy. Pełny plik odblokowujemy po opłaceniu faktury VAT przez Useme.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Czy usługa ingeruje bezpośrednio w panel mojego sklepu?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Nie. Dostarczamy gotowe, czyste pliki CSV (UTF-8 BOM, średnik) i 3-arkuszowy XLSX do bezpiecznego zaimportowania po Twojej stronie. Dzięki temu nie ryzykujesz przypadkowego nadpisania cen czy stanów magazynowych w sklepie produkcyjnym.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Co dokładnie robi kolumna dowodowa i flaga BRAK DANYCH?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              W arkuszu <code>Dowody_Zrodlowe</code> każda wyekstrahowana liczba czy norma ma wskazanie źródła (np. nazwa pliku PDF i numer strony lub opis etykiety). Gdy parametru nie ma w materiałach producenta, system zamiast zgadywać wpisuje dokładnie <code>BRAK DANYCH</code> i zbiera takie pozycje w osobnym arkuszu <code>Do_Weryfikacji_BRAK_DANYCH</code>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Czy mapowanie GPSR oznacza doradztwo prawne?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Nie. Usługa polega wyłącznie na wiernym przeniesieniu literalnych ostrzeżeń, danych producenta lub osoby odpowiedzialnej oraz instrukcji z dostarczonych przez Ciebie dokumentów PDF i etykiet do pól importowych. Nie świadczymy doradztwa prawnego i nie gwarantujemy przejścia moderacji platform (odpowiedzialność za aktualność dokumentów źródłowych spoczywa na sprzedawcy).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Czy moje pliki PDF i cenniki służą do trenowania publicznych modeli AI?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Nie. Przetwarzanie odbywa się wyłącznie w izolowanych projektach Google Cloud Vertex AI na potrzeby konkretnego zlecenia, bez trenowania modeli publicznych na katalogach klienta.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)</strong><br />
+          <span>Ekstrakcja parametrów technicznych z kart PDF i zdjęć tabliczek dla sklepów B2B.</span>
+        </div>
+        <div>
+          Kontakt: <a href="mailto:kamil87przybylski@gmail.com">kamil87przybylski@gmail.com</a> •
+          <a href="assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf" download>Karta ofertowa (PDF)</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        Rozliczenie B2B z fakturą VAT (Useme Flex lub umowa bezpośrednia). Wierna ekstrakcja danych i ostrzeżeń GPSR wyłącznie z materiałów dostarczonych przez klienta — bez doradztwa prawnego i bez gwarancji moderacji platform. Kontakt elektroniczny po wysłaniu zgłoszenia odbywa się na podstawie wyraźnej zgody zgodnie z art. 398 Prawa komunikacji elektronicznej (PKE).
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX PNG -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Powiększony podgląd próbki działania">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="closeLightboxBtn">Zamknij ✕</button>
+      <img src="assets/portfolio_useme_pdf_to_catalog.png" alt="Zrzut próbki działania PDF/Foto-to-Catalog dla HMHP-E1HR" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
