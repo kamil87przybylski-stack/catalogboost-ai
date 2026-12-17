@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji) dla B2B</title>
+  <title>CatalogBoost AI — PDF/Foto-to-Catalog dla B2B</title>
   <meta name="description" content="Masowa ekstrakcja twardych parametrów technicznych i ostrzeżeń GPSR z kart katalogowych PDF oraz zdjęć tabliczek do Excela (XLSX) i pliku sklepu (CSV). Bezpłatna próbka 10 produktów w 24 h." />
   <link rel="canonical" href="https://kamil87przybylski-stack.github.io/catalogboost-ai/" />
-  <meta property="og:title" content="CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)" />
+  <meta property="og:title" content="CatalogBoost AI — PDF/Foto-to-Catalog" />
   <meta property="og:description" content="Ustandaryzowane pliki CSV i Excel (XLSX) ze wskazaniem pliku i strony dla każdej wartości oraz flagą BRAK DANYCH zamiast zgadywania. Dla Shoper, IdoSell, WooCommerce, PrestaShop i BaseLinker." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kamil87przybylski-stack.github.io/catalogboost-ai/" />
@@ -22,7 +22,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)",
+    "name": "CatalogBoost AI — PDF/Foto-to-Catalog",
     "description": "Masowa ekstrakcja twardych parametrów technicznych i ostrzeżeń GPSR z kart katalogowych PDF oraz zdjęć tabliczek do CSV (UTF-8 BOM) i 3-arkuszowego XLSX ze śladem dowodowym.",
     "url": "https://kamil87przybylski-stack.github.io/catalogboost-ai/",
     "email": "kamil87przybylski@gmail.com",
@@ -130,7 +130,7 @@
         <aside class="hero-preview" aria-label="Podgląd wyniku ekstrakcji dla produktu HMHP-E1HR">
           <div class="preview-top">
             <span>helio-katalog-2011.pdf • str. 8</span>
-            <span class="preview-pill">ZERO HALUCYNACJI</span>
+            <span class="preview-pill">SPRAWDŹ ŹRÓDŁO</span>
           </div>
           <div class="preview-body">
             <div class="preview-row">
@@ -190,7 +190,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Dlaczego nie zwykły generator AI</span>
-          <h2>Czego nie robi AI w panelach sklepowych i na czym polega zasada Zero Halucynacji</h2>
+          <h2>Jak zachowujemy źródła i oznaczamy braki danych</h2>
           <p>Panele e-commerce piszą ogólne opisy z nazwy i jednego zdjęcia, ale nie wyciągają bezpiecznie danych z wielostronicowych cenników PDF ani tabliczek znamionowych.</p>
         </div>
 
@@ -206,7 +206,7 @@
           </article>
 
           <article class="panel-card panel-solution">
-            <h3>Standard CatalogBoost AI (Zero Halucynacji)</h3>
+            <h3>Standard CatalogBoost AI</h3>
             <ul class="check-list">
               <li>Masowa ekstrakcja twardych parametrów bezpośrednio z PDF-ów, arkuszy Excel/XML i zdjęć etykiet.</li>
               <li>Każda wartość ma <strong>kolumnę dowodową (Evidence Trail)</strong> wskazującą plik, stronę i tabelę.</li>
@@ -600,7 +600,7 @@
                 </div>
               </div>
             </div>
-            <p class="calc-note">Potrzebujesz stałej aktualizacji nowych dostaw / cenników PDF? Mikro-serwis cykliczny od <strong>350 zł netto / mies.</strong></p>
+            <p class="calc-note">Cykliczne porównanie dwóch uzgodnionych katalogów CSV od <strong>350 zł netto / mies.</strong> Obejmuje zmiany parametrów, uzupełnienia, braki oraz nowe i nieobecne pozycje. Porównanie cen i odczyt PDF nie są wliczone w cenę bazową. <a href="assets/porownanie_demo.html">Zobacz przykładowy raport na fikcyjnych danych</a>.</p>
           </div>
 
           <div class="calc-summary">
@@ -670,7 +670,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Start w 24 godziny</span>
-          <h2>Zamów bezpłatną próbkę 10 produktów (0 zł)</h2>
+          <h2>Zapytaj o próbkę lub płatny pakiet</h2>
           <p>Wypełnij zgłoszenie — strona przygotuje gotową wiadomość do wysłania na <code>kamil87przybylski@gmail.com</code> (lub skopiuje ją jednym kliknięciem do schowka).</p>
         </div>
 
@@ -701,30 +701,31 @@
               </div>
               <div class="field">
                 <label for="selectedPackage">Wybrany pakiet / wariant</label>
-                <input id="selectedPackage" type="text" value="Próbka Testowa (10 SKU — 0 zł) / docelowo: Standard" />
+                <input id="selectedPackage" type="text" value="Próbka Testowa (10 SKU — 0 zł)" />
               </div>
             </div>
 
             <div class="field">
-              <label for="pdfLink">Link do karty katalogowej PDF / cennika lub opis 10 SKU do próbki</label>
-              <textarea id="pdfLink" rows="3" placeholder="Wklej URL karty PDF lub wskaż 10 produktów ze sklepu (możesz też załączyć plik PDF bezpośrednio w e-mailu)"></textarea>
+              <label for="pdfLink">Link do dokumentacji lub opis zakresu</label>
+              <textarea id="pdfLink" rows="3" placeholder="Wklej publiczny link do dokumentacji lub opisz zakres. W przypadku poufnych materiałów najpierw uzgodnij sposób przekazania."></textarea>
             </div>
 
             <div class="field">
-              <label for="replyEmail">Adres e-mail do odesłania próbki CSV/XLSX *</label>
+              <label for="replyEmail">Adres e-mail do odpowiedzi *</label>
               <input id="replyEmail" type="email" required placeholder="imie@firma.pl" />
             </div>
 
             <label class="consent-box">
               <input id="pkeConsent" type="checkbox" required />
-              <span>Wyrażam wyraźną zgodę na kontakt zwrotny drogą elektroniczną w celu wykonania i odesłania bezpłatnej próbki 10 SKU oraz przedstawienia oferty handlowej (art. 398 Prawa komunikacji elektronicznej).</span>
+              <span>Wyrażam wyraźną zgodę na kontakt zwrotny drogą elektroniczną w celu odpowiedzi na to zgłoszenie dotyczące wybranego pakietu (art. 398 Prawa komunikacji elektronicznej).</span>
             </label>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Przygotuj e-mail zgłoszeniowy (0 zł)</button>
+              <button type="submit" class="btn btn-primary">Przygotuj szkic e-maila</button>
               <button type="button" class="btn btn-outline" id="copyBtn">Kopiuj treść zgłoszenia</button>
             </div>
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          <textarea id="copyFallback" aria-label="Treść zgłoszenia do ręcznego skopiowania" rows="8" readonly hidden></textarea>
           </form>
 
           <aside class="contact-card">
@@ -819,7 +820,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <strong>CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)</strong><br />
+          <strong>CatalogBoost AI — PDF/Foto-to-Catalog</strong><br />
           <span>Ekstrakcja parametrów technicznych z kart PDF i zdjęć tabliczek dla sklepów B2B.</span>
         </div>
         <div>
@@ -841,6 +842,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261217-1"></script>
 </body>
 </html>
