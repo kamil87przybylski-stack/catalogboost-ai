@@ -1,0 +1,38 @@
+<!doctype html><html lang="pl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Porównanie dostaw • CatalogBoost AI</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.53 system-ui,sans-serif;background:#f3f6fa;color:#172d45;margin:0}
+main{max-width:1300px;margin:auto;padding:clamp(16px,4vw,48px)}
+header{background:#102d45;padding:28px;border-radius:16px;color:#fff}
+h1{font-size:clamp(26px,4vw,42px);margin:8px 0;letter-spacing:-.03em}header b{color:#74ead2;letter-spacing:.1em;font-size:13px}
+header p{margin:6px 0;overflow-wrap:anywhere} .cards,nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:center}
+.cards div{background:white;border:1px solid #dfe7ef;padding:14px;border-radius:12px;flex:1;min-width:132px}
+strong{font-size:28px;display:block;color:#036756}.cards div:nth-child(-n+2) strong{color:#a63d22}
+section{overflow:auto;border-radius:12px;background:white}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:13px;border-bottom:1px solid #dfe7ef;min-width:112px;max-width:320px;overflow-wrap:anywhere;white-space:pre-wrap}
+th{background:#163d59;color:white}td:last-child{min-width:180px}tr[data-kind=brak],tr[data-kind=nieobecny]{background:#fff3ea}
+input,select,button{border:1px solid #adbccd;background:white;font:inherit;color:inherit;padding:9px;border-radius:8px;max-width:100%}
+button{color:white;background:#026758;cursor:pointer}details{margin:16px 0;overflow-wrap:anywhere}summary{cursor:pointer}small{display:block;color:#405268}
+@media print{body{background:white}main{padding:0}nav,button{display:none}header,th,header b{background:white;color:black}
+section{overflow:visible}table{font-size:9pt;table-layout:fixed}td,th{padding:4px;min-width:0!important}tr{break-inside:avoid}.cards div{min-width:0} }
+</style><main><header><b>CATALOGBOOST AI &nbsp; / &nbsp; KONTROLA KATALOGU</b><h1>Porównanie dostaw</h1><p>Demo_styczen.csv → Demo_luty.csv</p><p>Poprzednio 5 SKU · teraz 5 SKU · zmienione wspólne produkty 2 · bez zmian 2</p></header><div class="cards"><div><strong>1</strong>Utrata danych</div><div><strong>1</strong>Brak SKU</div><div><strong>1</strong>Inna wartość</div><div><strong>1</strong>Uzupełnienie</div><div><strong>1</strong>Nowy SKU</div></div><p>Nowe i nieobecne produkty liczymy po SKU. Pozostałe różnice liczymy osobno dla każdego pola. Kreska oznacza brak wartości.</p><details><summary>Pola objęte kontrolą</summary>Nazwa_Produktu, Param_Moc, Param_Stopien_IP, Param_Barwa</details><nav><input type="search" aria-label="Szukaj SKU" placeholder="Szukaj SKU"><select aria-label="Typ różnicy"><option value="">Wszystkie różnice</option><option value="brak">Utrata danych</option><option value="nieobecny">Brak SKU</option><option value="zmiana">Inna wartość</option><option value="uzupelnienie">Uzupełnienie</option><option value="nowy">Nowy SKU</option></select><button>Drukuj lub zapisz PDF</button><output aria-live="polite"></output></nav>
+    <section><table><thead><tr><th>Typ</th><th>SKU</th><th>Pole</th><th>Poprzednio</th><th>Teraz</th><th>Co sprawdzić</th></tr></thead><tbody><tr data-kind="brak"><td>Utrata danych</td><td>001</td><td>Param_Stopien_IP</td><td>IP65</td><td>—</td><td>Zachowaj poprzednią wartość i zapytaj o brak.</td></tr><tr data-kind="nieobecny"><td>Brak SKU</td><td>003</td><td>Karta produktu</td><td>Lampa Luna</td><td>—</td><td>Nie usuwaj produktu. Sprawdź zakres dostawy.</td></tr><tr data-kind="zmiana"><td>Inna wartość</td><td>001</td><td>Param_Moc</td><td>12 W</td><td>14 W</td><td>Sprawdź wartość w dokumencie dostawcy.</td></tr><tr data-kind="uzupelnienie"><td>Uzupełnienie</td><td>002</td><td>Param_Stopien_IP</td><td>—</td><td>IP65</td><td>Potwierdź nową wartość w źródle.</td></tr><tr data-kind="nowy"><td>Nowy SKU</td><td>006</td><td>Karta produktu</td><td>—</td><td>Lampa Alba</td><td>Sprawdź kompletność nowej karty.</td></tr></tbody></table></section>
+<p id="none" hidden>Brak pozycji dla wybranego filtra.</p>
+<small>Raport służy do kontroli przed importem. Brak produktu w dostawie nie oznacza wycofania ze sprzedaży.
+Wydruk obejmuje widoczne wiersze. Raport nie modyfikuje plików ani sklepu.</small>
+</main><script>
+const q=document.querySelector('input'), k=document.querySelector('select'), rows=[...document.querySelectorAll('tbody tr')];
+function filterRows(){
+ let n=0;
+ for(const r of rows){
+   r.hidden=!!((k.value && k.value!==r.dataset.kind) || !r.cells[1].textContent.toLowerCase().includes(q.value.trim().toLowerCase()));
+   if(!r.hidden)n++;
+ }
+ document.querySelector('output').textContent='Widoczne pozycje '+n+' z '+rows.length;
+ document.getElementById('none').hidden=n!==0;
+}
+q.addEventListener('input',filterRows);k.addEventListener('change',filterRows);
+document.querySelector('button').addEventListener('click',()=>window.print()); filterRows();
+</script></html>
