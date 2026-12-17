@@ -257,6 +257,7 @@
   const calcBreakdown = document.getElementById("calcBreakdown");
   const applyCalcBtn = document.getElementById("applyCalcBtn");
   const selectedPackageInput = document.getElementById("selectedPackage");
+  let selectedOrder = { key: "probka", text: PACKAGES.probka.label };
 
   function getCalculatorState() {
     const key = calcPkg ? calcPkg.value : "standard";
@@ -326,6 +327,7 @@
 
     if (selectedPackageInput) {
       selectedPackageInput.value = summary;
+      selectedOrder = { key: s.key, text: summary };
     }
     const formSection = document.getElementById("zamowienie");
     if (formSection) formSection.scrollIntoView({ behavior: "smooth" });
@@ -417,19 +419,22 @@
     const storeUrl = urlCheck.value;
     const platform = document.getElementById("platform").value;
     const pkg = document.getElementById("selectedPackage").value.trim();
-    const pdfLink = document.getElementById("pdfLink").value.trim() || "(dołączę plik PDF w e-mailu)";
+    const pdfLink = document.getElementById("pdfLink").value.trim() || "(do ustalenia w odpowiedzi)";
     const replyEmail = document.getElementById("replyEmail").value.trim();
 
-    const subject = `Próbka 10 SKU CatalogBoost AI — ${company || storeUrl || "nowe zgłoszenie"}`;
+    const choice = pkg === selectedOrder.text ? selectedOrder.key : null;
+    const label = choice === "probka" ? "Bezpłatna próbka 10 SKU"
+      : choice ? `Płatny pakiet: ${PACKAGES[choice].name}` : "Zapytanie o zakres lub wycenę";
+    const subject = `CatalogBoost AI: ${label} — ${company || storeUrl || "nowe zgłoszenie"}`;
     const body = [
-      "Zgłoszenie po bezpłatną próbkę 10 SKU (PDF/Foto-to-Catalog — Zero Halucynacji)",
+      `Zgłoszenie: ${label}`,
       "",
       `Firma / sklep: ${company}`,
       `Adres WWW: ${storeUrl}`,
       `Platforma: ${platform}`,
       `Wybrany pakiet / wariant: ${pkg}`,
       `E-mail zwrotny (zgoda art. 398 PKE zaznaczona): ${replyEmail}`,
-      `Karta PDF / zakres 10 SKU: ${pdfLink}`,
+      `Dokumentacja lub zakres: ${pdfLink}`,
     ].join("\n");
 
     return { subject, body, urlValid: urlCheck.ok };
@@ -450,7 +455,7 @@
       }
       const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
-      setStatus(`Otwarto szkic e-maila do ${RECIPIENT}. Jeśli program pocztowy się nie uruchomił, kliknij „Kopiuj treść zgłoszenia”.`);
+      setStatus(`Próba otwarcia szkicu e-maila do ${RECIPIENT}. Jeśli program pocztowy się nie uruchomił, kliknij „Kopiuj treść zgłoszenia”.`);
     });
   }
 
@@ -474,7 +479,9 @@
         await navigator.clipboard.writeText(text);
         setStatus(`Skopiowano gotowe zgłoszenie do schowka. Wyślij je na ${RECIPIENT}.`);
       } catch {
-        setStatus(`Skopiuj ręcznie i wyślij na ${RECIPIENT}: ${subject}`);
+        setStatus(`Skopiuj ręcznie tekst z pola poniżej i wyślij na ${RECIPIENT}.`);
+        const fallback = document.getElementById("copyFallback");
+        if (fallback) { fallback.hidden = false; fallback.value = text; fallback.focus(); fallback.select(); }
       }
     });
   }
