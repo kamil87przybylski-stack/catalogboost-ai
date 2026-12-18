@@ -114,8 +114,8 @@
           </div>
           <div class="hero-metrics">
             <div class="metric-card">
-              <div class="metric-value">0 zł / 24 h</div>
-              <div class="metric-label">Próbka na 10 produktach (<abbr class="sku-term" title="SKU — 1 konkretny produkt lub wariant w sklepie z własnym kodem/indeksem">SKU</abbr>) z Twoich kart PDF</div>
+              <div class="metric-value">Próbka 0 zł</div>
+              <div class="metric-label">Do 10 produktów (<abbr class="sku-term" title="SKU — 1 konkretny produkt lub wariant w sklepie z własnym kodem/indeksem">SKU</abbr>) z Twoich kart PDF</div>
             </div>
             <div class="metric-card">
               <div class="metric-value">Źródła do kontroli</div>
@@ -190,19 +190,19 @@
     <section class="section" id="rozwiazanie">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Dlaczego nie zwykły generator AI</span>
+          <span class="eyebrow">Kontrola przed importem</span>
           <h2>Automatyczna kontrola wskazuje wyjątki do sprawdzenia</h2>
-          <p>Panele e-commerce piszą ogólne opisy z nazwy i jednego zdjęcia, ale nie wyciągają bezpiecznie danych z wielostronicowych cenników PDF ani tabliczek znamionowych.</p>
+          <p>Przed importem porównaj kod wariantu, wartość i jednostkę z kartą producenta.</p>
         </div>
 
         <div class="compare-pair">
           <article class="panel-card panel-problem">
-            <h3>Ryzyko typowych automatów AI w sklepach</h3>
+            <h3>Co może pójść źle przy imporcie</h3>
             <ul class="check-list">
-              <li>Nie czytają masowo wielostronicowych katalogów PDF i zdjęć etykiet.</li>
-              <li>Zmyślają napięcia, gwinty, normy (np. EN ISO) lub kompatybilność części, generując zwroty i reklamacje.</li>
-              <li>Mieszają jednostki (<code>12V</code>, <code>12 V</code>, <code>12VDC</code>), co rozbija filtry sklepowe i mapowanie Allegro.</li>
-              <li>Nie podają źródła parametru — przed publikacją nie masz jak sprawdzić, skąd pochodzi wartość.</li>
+              <li>W tabeli z wieloma wariantami łatwo przypisać moc do sąsiedniego kodu.</li>
+              <li>Pusta komórka w nowej dostawie może nadpisać znaną wartość.</li>
+              <li>Różne zapisy (<code>12V</code>, <code>12 V</code>, <code>12VDC</code>) wymagają weryfikacji. Sam zapis 12 V nie określa rodzaju prądu.</li>
+              <li>Bez źródła trudno rozstrzygnąć, który parametr jest aktualny.</li>
             </ul>
           </article>
 
@@ -449,7 +449,7 @@
             </div>
 
             <div class="roi-savings">
-              <span>Szacowana oszczędność netto</span>
+              <span>Różnica netto (praca ręczna minus pakiet)</span>
               <strong id="roiSavings">5&nbsp;410 zł netto</strong>
             </div>
 
@@ -466,7 +466,7 @@
         <div class="section-head">
           <span class="eyebrow">Przejrzysta drabinka pakietów</span>
           <h2>Pakiety netto (faktura VAT przez Useme lub B2B) i kalkulator wyceny</h2>
-          <p>Zaczynasz od bezpłatnej próbki 10 SKU z własnych plików, a przy płatnych pakietach dostajesz podgląd wyniku przed opłaceniem faktury.</p>
+          <p>Terminy liczymy od potwierdzenia czytelności, listy SKU i układu kolumn. Przy płatnych pakietach otrzymujesz podgląd wyniku przed opłaceniem faktury. Trudne skany i niestandardowe integracje wyceniamy osobno.</p>
         </div>
 
         <div class="sku-callout" role="note">
@@ -476,11 +476,11 @@
         <div class="pricing-grid">
           <article class="pkg-card">
             <h3 class="pkg-name">Próbka Testowa</h3>
-            <div class="pkg-sku">10 SKU • do 24 h</div>
+            <div class="pkg-sku">Do 10 SKU • cel do 24 h roboczych</div>
             <div class="pkg-price">0 zł</div>
             <div class="pkg-rate">Wyłącznie na prośbę klienta</div>
             <ul class="pkg-list">
-              <li>Ekstrakcja z 1–2 kart PDF lub zdjęć</li>
+              <li>Jedna kategoria, 1–2 czytelne karty PDF lub zdjęcia, 3–5 pól</li>
               <li>Pełny format CSV (UTF-8 BOM) + XLSX</li>
               <li>Kolumna dowodowa i flaga <code>BRAK DANYCH</code></li>
             </ul>
@@ -493,7 +493,7 @@
             <div class="pkg-price">490 zł <span>netto</span></div>
             <div class="pkg-rate">~3,27 zł netto / SKU</div>
             <ul class="pkg-list">
-              <li>Jedna kategoria i uzgodniony zakres</li>
+              <li>Jedna kategoria, maks. 10 czytelnych plików, standardowy układ eksportu</li>
               <li>Normalizacja jednostek pod filtry sklepu</li>
               <li>Podgląd wyniku przed opłatą faktury</li>
             </ul>
@@ -593,7 +593,7 @@
           <article class="step-card">
             <div class="step-num">1</div>
             <h3>Próbka 10 SKU (0 zł)</h3>
-            <p>Przesyłasz 1–2 karty PDF lub zdjęcia etykiet, a w 24 h sprawdzasz jakość na własnym asortymencie.</p>
+            <p>Wskaż 1–2 publiczne karty PDF lub zdjęcia etykiet i 3–5 pól. Cel to 24 godziny robocze od potwierdzenia czytelności i zakresu.</p>
           </article>
           <article class="step-card">
             <div class="step-num">2</div>
@@ -633,7 +633,7 @@
     <section class="section section-alt" id="zamowienie">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Start w 24 godziny</span>
+          <span class="eyebrow">Uzgodnij zakres</span>
           <h2>Zapytaj o próbkę lub płatny pakiet</h2>
           <p>Wypełnij zgłoszenie — strona przygotuje gotową wiadomość do wysłania na <code>kamil87przybylski@gmail.com</code> (lub skopiuje ją jednym kliknięciem do schowka).</p>
         </div>
@@ -643,7 +643,7 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="company">Nazwa firmy / sklepu *</label>
-                <input id="company" type="text" required placeholder="np. Hurtownia Techniczna Sp. z o.o." />
+                <input id="company" type="text" maxlength="120" pattern=".*\S.*" required placeholder="np. Hurtownia Techniczna Sp. z o.o." />
               </div>
               <div class="field">
                 <label for="storeUrl">Adres WWW sklepu (opcjonalnie)</label>
@@ -666,13 +666,13 @@
               </div>
               <div class="field">
                 <label for="selectedPackage">Wybrany pakiet / wariant</label>
-                <input id="selectedPackage" type="text" value="Próbka Testowa (10 SKU — 0 zł)" />
+                <input id="selectedPackage" type="text" maxlength="200" required pattern=".*\S.*" value="Próbka Testowa (10 SKU — 0 zł)" />
               </div>
             </div>
 
             <div class="field">
               <label for="pdfLink">Link do dokumentacji lub opis zakresu</label>
-              <textarea id="pdfLink" rows="3" placeholder="Wklej publiczny link do dokumentacji lub opisz zakres. W przypadku poufnych materiałów najpierw uzgodnij sposób przekazania."></textarea>
+              <textarea id="pdfLink" maxlength="500" rows="3" placeholder="Wklej publiczny link do dokumentacji lub opisz zakres. W przypadku poufnych materiałów najpierw uzgodnij sposób przekazania."></textarea>
             </div>
 
             <div class="field">
@@ -695,10 +695,10 @@
 
           <aside class="contact-card">
             <h3>Bezpośredni kontakt B2B</h3>
-            <a href="mailto:kamil87przybylski@gmail.com?subject=Pr%C3%B3bka%2010%20SKU%20CatalogBoost%20AI" class="contact-mail">kamil87przybylski@gmail.com</a>
+            <a href="mailto:kamil87przybylski@gmail.com" class="contact-mail">kamil87przybylski@gmail.com</a>
             <ul class="contact-list">
               <li><strong>Rozliczenie:</strong> faktura VAT B2B przez Useme Flex lub umowa bezpośrednia.</li>
-              <li><strong>Czas próbki 10 SKU:</strong> do 24 godzin roboczych.</li>
+              <li><strong>Czas próbki 10 SKU:</strong> cel do 24 godzin roboczych po potwierdzeniu zakresu i czytelności.</li>
               <li><strong>Format dostawy:</strong> CSV (UTF-8 BOM, separator <code>;</code>) oraz 3-arkuszowy XLSX.</li>
               <li><strong>Uwaga:</strong> formularz działa lokalnie w przeglądarce i nie przesyła danych bez wysłania przez Ciebie wiadomości e-mail.</li>
             </ul>

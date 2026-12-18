@@ -1,15 +1,11 @@
-# CatalogBoost AI — PDF/Foto-to-Catalog (Zero Halucynacji)
+# CatalogBoost AI
 
-Specjalistyczna usługa B2B dla polskich sklepów technicznych i hurtowni (**Shoper, IdoSell, WooCommerce, PrestaShop, BaseLinker**): masowa ekstrakcja twardych parametrów technicznych, norm (IP, EN ISO, S1P/S3, gwinty, DN/PN, kompatybilność części) oraz ostrzeżeń **GPSR** z kart katalogowych PDF i zdjęć tabliczek znamionowych do czystego **CSV (UTF-8 BOM)** i **3-arkuszowego XLSX**.
+Na podstawie kart PDF i zdjęć przygotowujemy dla sklepów technicznych CSV, XLSX, wskazanie źródeł i listę wyjątków. Przed importem klient sprawdza próbkę na kopii sklepu.
 
-## Najważniejsze linki
-- **Strona ofertowa na żywo:** https://kamil87przybylski-stack.github.io/catalogboost-ai/
-- **Bezpłatna próbka 10 SKU (0 zł / 24 h):** https://kamil87przybylski-stack.github.io/catalogboost-ai/#zamowienie
-- **Karta ofertowa PDF:** https://kamil87przybylski-stack.github.io/catalogboost-ai/assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf
-- **Kontakt bezpośredni:** kamil87przybylski@gmail.com
+- [Oferta i przygotowanie zgłoszenia](https://kamil87przybylski-stack.github.io/catalogboost-ai/#kontakt)
+- [Pakiety, terminy i dodatki](https://kamil87przybylski-stack.github.io/catalogboost-ai/szczegoly.html#cennik)
+- [Oferta B2B w PDF](assets/Oferta_CatalogBoost_AI_Zero_Halucynacji.pdf)
+- [Porównanie dwóch fikcyjnych dostaw CSV](https://kamil87przybylski-stack.github.io/catalogboost-ai/assets/porownanie_demo.html)
+- [Przykładowa historia dostaw](https://kamil87przybylski-stack.github.io/catalogboost-ai/assets/panel_demo.html)
 
-## Wyróżniki „Zero Halucynacji”
-- **Evidence Trail (`Dowody_Zrodlowe`):** każda wyekstrahowana wartość ma wskazany dokładny plik PDF i numer strony lub numer zdjęcia.
-- **Twarda flaga `BRAK DANYCH`:** brakujący parametr trafia do osobnego arkusza `Do_Weryfikacji_BRAK_DANYCH` zamiast zgadywania przez AI.
-- **Normalizacja jednostek:** ujednolicenie zapisów (`12V`, `12 V`, `12VDC`) pod filtry fasetowe sklepu WWW i specyfikacje techniczne.
-- **Pakiety (netto, faktura VAT przez Useme):** Próbka `10 SKU` (`0 zł`), Pilotaż `150 SKU` (`490 zł`), Standard `1 000 SKU` (`1 590 zł`), Rozszerzony `2 500 SKU` (`2 990 zł`).
+Formularze przygotowują treść do skopiowania lub szkic e-maila. Wysyłkę zatwierdza nadawca. W publicznym zgłoszeniu podaj tylko materiały przeznaczone do udostępnienia. W tym repozytorium nie umieszczaj dokumentacji klientów, historii rzeczywistych dostaw ani danych dostępowych.

@@ -1,0 +1,28 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Historia dostaw | CatalogBoost AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163044;background:#f2f6f8;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:38px auto}header{background:#102e47;color:white;border-radius:20px;padding:clamp(20px,4vw,46px)}
+header b{font-size:.82rem;letter-spacing:.1em;color:#82e8cd}h1{font-size:clamp(28px,5vw,44px);margin:10px 0;letter-spacing:-.03em}
+h2{font-size:1.35rem;margin:0 0 15px}p{margin:9px 0}section,article{background:white;border:1px solid #dfe7ef;border-radius:16px;padding:22px;min-width:0}
+section{margin:16px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+strong{font-size:1.8rem;display:block;color:#05695e}.stats article:last-child strong{color:#a4401e}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #dce7ec;vertical-align:top;overflow-wrap:anywhere;min-width:85px}
+th{background:#eff6fa;color:#34546a}select,input,button{color:#163044;padding:10px;border-radius:9px;font:inherit;border:1px solid #adbdc8;background:white;max-width:100%}button{background:#11695e;color:white;cursor:pointer}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}small{display:block;color:#455e70}header,section{overflow-wrap:anywhere}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.stats article,section{padding:14px}main{margin:18px auto}}
+@media print{body,header,th{background:white;color:black}nav{display:none}.scroll{overflow:visible}tr{break-inside:avoid}td,th{min-width:0;padding:4px}main{width:100%}.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main><header><b>CATALOGBOOST AI &nbsp; / &nbsp; ODBIÓR KATALOGU</b>
+<h1>Historia dostaw</h1><p>Dane fikcyjne · <a style="color:white" href="../index.html#audyt">Wróć do oferty</a></p><p>Klient <b>DEMO-LED</b> · Ostatnia dostawa 2026-03-01 · Marzec</p></header><div class="stats"><article><strong>3</strong>Dostawy</article><article><strong>5</strong>SKU w ostatniej</article><article><strong>2</strong>SKU bez uwag reguł</article><article><strong>3</strong>SKU do kontroli</article></div><section><h2>Wszystkie dostawy</h2><div class="scroll"><table><thead>
+    <tr><th>Data</th><th>Partia</th><th>SKU</th><th>Bez uwag</th><th>Do kontroli</th><th>Sprawdzone kolumny</th></tr></thead><tbody><tr><td>2026-03-01</td><td>Marzec</td><td>5</td><td>2</td><td>3</td><td>7</td></tr><tr><td>2026-02-01</td><td>Luty</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>2026-01-01</td><td>Styczeń</td><td>5</td><td>4</td><td>1</td><td>5</td></tr></tbody></table></div></section><section><h2>Co wyjaśnić przed importem</h2>
+    <nav><select aria-label="Wybierz dostawę"><option value="">Wszystkie dostawy</option><option value="0">2026-03-01 · Marzec</option><option value="1">2026-02-01 · Luty</option><option value="2">2026-01-01 · Styczeń</option></select><input type="search" placeholder="Szukaj SKU" aria-label="Szukaj SKU"><button>Drukuj lub zapisz PDF</button></nav>
+    <output aria-live="polite"></output><div class="scroll"><table><thead><tr><th>Partia</th><th>SKU</th><th>Pole</th><th>Do sprawdzenia</th></tr></thead><tbody id="flags"><tr data-batch="0"><td>Marzec</td><td>003</td><td>Param_Moc</td><td>Brak lub nieoczekiwana jednostka. Sprawdź źródło.</td></tr><tr data-batch="0"><td>Marzec</td><td>003</td><td>Param_Stopien_IP</td><td>Sprawdź zapis klasy IP</td></tr><tr data-batch="0"><td>Marzec</td><td>004</td><td>Param_Temperatura_min</td><td>Sprawdź minimum, maksimum i jednostki</td></tr><tr data-batch="0"><td>Marzec</td><td>005</td><td>Param_Napiecie</td><td>Brak wartości</td></tr><tr data-batch="1"><td>Luty</td><td>001</td><td>Param_Stopien_IP</td><td>Brak wartości</td></tr><tr data-batch="2"><td>Styczeń</td><td>002</td><td>Param_Stopien_IP</td><td>Brak wartości</td></tr></tbody></table></div><p>Jeden produkt może mieć kilka uwag. Brak uwag oznacza przejście reguł technicznych. Potwierdź dane w dokumentacji i wykonaj próbę importu na kopii sklepu.</p></section>
+    <small>Stan z chwili utworzenia pliku. Filtry dotyczą tylko listy uwag. Dokument działa lokalnie i nie aktualizuje sklepu.</small>
+    </main><script>
+    const s=document.querySelector("select"),q=document.querySelector("input"),rows=[...document.querySelectorAll("#flags tr")];
+    function refresh(){let count=0;for(const row of rows){row.hidden=!!((s.value!=="" && s.value!==row.dataset.batch)||!row.cells[1].textContent.toLowerCase().includes(q.value.trim().toLowerCase()));if(!row.hidden)count++}
+    document.querySelector("output").textContent=count?"Widoczne uwagi • "+count:"Brak uwag dla wybranych filtrów."}
+    s.addEventListener("change",refresh);q.addEventListener("input",refresh);document.querySelector("button").addEventListener("click",()=>window.print());refresh();
+    </script></body></html>

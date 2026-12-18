@@ -6,7 +6,7 @@
       name: "Próbka Testowa",
       sku: 10,
       price: 0,
-      eta: "do 24 h",
+      eta: "cel do 24 h roboczych od potwierdzenia materiałów i zakresu",
       label: "Próbka Testowa (10 SKU — 0 zł)",
     },
     pilotaz: {
@@ -398,9 +398,9 @@
     if (roiServiceCost) roiServiceCost.textContent = `${formatPln(pkg.price)} zł netto — pakiet ${pkg.name}`;
     if (roiSavings) {
       roiSavings.textContent =
-        savings > 0
+        savings >= 0
           ? `${formatPln(savings)} zł netto`
-          : "0 zł (przy małym zakresie zacznij od Próbki 0 zł lub Pilotażu 490 zł)";
+          : `${formatPln(savings)} zł netto (tańsza praca ręczna)`;
     }
   }
 
